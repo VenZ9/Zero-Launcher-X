@@ -40,7 +40,7 @@ android {
     ndkVersion = "26.3.11579264"
 
     defaultConfig {
-        applicationId = "pro.cslauncher.x"
+        applicationId = "pro.zerolauncher.x"
         minSdk = 26
         targetSdk = 34
         // Every CI build gets a higher versionCode (installs as an update); local builds use the commit count.

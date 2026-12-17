@@ -226,7 +226,7 @@ data class CsEngineStatus(val scene: String, val world: String, val server: Stri
 /** `nativeHostNotice()`: `title \n text` (a friends event inside the engine). */
 data class CsEngineNotice(val title: String, val text: String) {
     companion object {
-        fun parse(s: String?, defaultTitle: String = "CS Friends"): CsEngineNotice? {
+        fun parse(s: String?, defaultTitle: String = "Zero Friends"): CsEngineNotice? {
             if (s.isNullOrEmpty()) return null
             val nl = s.indexOf('\n')
             return if (nl < 0) CsEngineNotice(defaultTitle, s) else CsEngineNotice(s.substring(0, nl), s.substring(nl + 1))
@@ -247,7 +247,7 @@ object CsEngineCommands {
 }
 
 /**
- * GLFW key codes (what CS Launcher X control layouts and the keyboard path use) to the engine's key names — the
+ * GLFW key codes (what Zero Launcher X control layouts and the keyboard path use) to the engine's key names — the
  * names Minecraft itself writes to options.txt (`key.keyboard.*`).
  */
 object CsEngineKeys {

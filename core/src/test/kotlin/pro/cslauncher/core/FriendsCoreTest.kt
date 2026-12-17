@@ -10,7 +10,7 @@ import java.security.MessageDigest
 import java.util.Base64
 import kotlin.test.*
 
-/** CS Friends core: wire format shared with CS Launcher Plus, inbox rules, cross-process store, hosting helpers. */
+/** Zero Friends core: wire format shared with CS Launcher Plus, inbox rules, cross-process store, hosting helpers. */
 class FriendsCoreTest {
     /** Records requests; answers from [routes] (first key contained in the URL wins). */
     private class FakeHttp(val routes: Map<String, Pair<Int, ByteArray>>) : HttpTransport {

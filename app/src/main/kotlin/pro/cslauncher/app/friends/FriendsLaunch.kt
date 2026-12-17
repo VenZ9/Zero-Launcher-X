@@ -14,7 +14,7 @@ import pro.cslauncher.core.friends.JoinArgs
 import pro.cslauncher.core.util.CsLog
 import java.io.File
 
-/** The launch-time half of CS Friends: Join World arguments, the hosted world's server icon, the shared skin. */
+/** The launch-time half of Zero Friends: Join World arguments, the hosted world's server icon, the shared skin. */
 object FriendsLaunch {
     private const val TAG = "FriendsLaunch"
     /** Marks a `server-icon.png` this launcher wrote (one the player put there themselves is never replaced). */
@@ -56,7 +56,7 @@ object FriendsLaunch {
                 HostSettings.ICON_CUSTOM -> File(gameDir, HostSettings.CUSTOM_ICON).takeIf { it.isFile }?.let { BitmapFactory.decodeFile(it.absolutePath) }
                 HostSettings.ICON_PROFILE -> profileIcon?.let { File(it) }?.takeIf { it.isFile }?.let { BitmapFactory.decodeFile(it.absolutePath) }
                 else -> null
-            } ?: BitmapFactory.decodeResource(ctx.resources, R.drawable.cs_logo)
+            } ?: BitmapFactory.decodeResource(ctx.resources, R.drawable.zero_logo)
             src ?: return
             val icon = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
             // Centre-crop to a square, then scale to 64×64
@@ -67,7 +67,7 @@ object FriendsLaunch {
             val tmp = File(gameDir, "$fileName.part")
             tmp.outputStream().use { icon.compress(Bitmap.CompressFormat.PNG, 100, it) }
             if (!tmp.renameTo(out)) { out.delete(); tmp.renameTo(out) }
-            mark.writeText("written by CS Launcher X (World hosting → Server icon)\n")
+            mark.writeText("written by Zero Launcher X (World hosting → Server icon)\n")
         } catch (e: Exception) { CsLog.w(TAG, "server icon: ${e.message}") }
     }
 

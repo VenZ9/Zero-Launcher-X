@@ -42,7 +42,7 @@ val CursorSettings.virtualMouseOn: Boolean get() = mode == CursorMode.TOUCHPAD
     val controlsOpacity: Float = 1f, val controlsScale: Float = 1f,
     /** Small always-available tab at the top edge that opens the in-game menu, independent of the layout. */
     val showMenuHandle: Boolean = true,
-    /** Diameter of the floating CS Launcher X logo button, in dp. Defaults slightly smaller than the old 46 dp badge. */
+    /** Diameter of the floating Zero Launcher X logo button, in dp. Defaults slightly smaller than the old 46 dp badge. */
     val menuHandleSizeDp: Float = 38f,
     /** Frame-rate / memory read-out in the corner while playing. */
     val showFpsHud: Boolean = false,

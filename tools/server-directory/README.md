@@ -1,4 +1,4 @@
-# CS Launcher X — server directory
+# Zero Launcher X — server directory
 
 The launcher reads published rows from the public Supabase `csx_servers` table using a public anon key. The private, standalone HTML panel calls only the three `csx_directory_*` RPCs with a random, scoped directory capability. The admin capability is **not** a Supabase personal access token or service-role key; only its SHA-256 hash is stored in `csx_directory_secret`. RLS permits public read of published rows and denies direct anonymous writes. The RPCs validate the capability before listing hidden rows or mutating anything.
 

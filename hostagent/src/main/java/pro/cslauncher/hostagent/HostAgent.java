@@ -25,7 +25,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.ProtectionDomain;
 
 /**
- * CS Launcher X host agent ({@code -javaagent:cs-host-agent.jar}).
+ * Zero Launcher X host agent ({@code -javaagent:cs-host-agent.jar}).
  *
  * <p><b>Player limit.</b> The integrated server's player list passes a fixed 8 as the maximum to its parent
  * constructor ({@code super(server, registries, storage, 8)}). The class is found by shape rather than by name, so it

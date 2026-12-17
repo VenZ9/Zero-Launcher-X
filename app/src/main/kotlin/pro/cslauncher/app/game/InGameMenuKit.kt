@@ -31,7 +31,7 @@ internal fun menuHandleSizeLabel(dp: Float): String = when (dp.toInt()) {
     else -> "${dp.toInt()} dp"
 }
 
-/** CS Launcher X mark used in both in-game menus (the Java game and the CS Engine). */
+/** Zero Launcher X mark used in both in-game menus (the Java game and the CS Engine). */
 @Composable
 internal fun CsMenuLogo(size: Dp = 36.dp, modifier: Modifier = Modifier) {
     Box(
@@ -39,8 +39,8 @@ internal fun CsMenuLogo(size: Dp = 36.dp, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painterResource(R.drawable.cs_logo),
-            contentDescription = "CS Launcher X",
+            painterResource(R.drawable.zero_logo),
+            contentDescription = "Zero Launcher X",
             modifier = Modifier.fillMaxSize().clip(CircleShape),
         )
     }

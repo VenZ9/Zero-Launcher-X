@@ -147,7 +147,7 @@ fun OptiFineScreen(vm: LauncherViewModel, profileId: String?, versionHint: Strin
                 PanelSection("How it works", "info") {
                     Text("The jar is downloaded from optifine.net inside the launcher (a public mirror is used if the site is down), checked, then Minecraft and OptiFine are set up locally. It keeps going in the background.",
                         color = p.textSecondary, fontSize = 10.sp, lineHeight = 14.sp)
-                    Text("OptiFine is made by sp614x and is never bundled with CS Launcher X.", color = p.textMuted, fontSize = 10.sp, lineHeight = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                    Text("OptiFine is made by sp614x and is never bundled with Zero Launcher X.", color = p.textMuted, fontSize = 10.sp, lineHeight = 13.sp, modifier = Modifier.padding(top = 4.dp))
                 }
             }
             // ---------------------------------------------------------------- right: versions

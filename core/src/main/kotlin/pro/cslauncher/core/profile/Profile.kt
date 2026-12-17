@@ -321,7 +321,7 @@ class ProfileStore(private val file: Path, private val dirs: LauncherDirs) {
 
     fun import(text: String): Profile {
         val root = parseJsonObject(text, "Profile export")
-        require(root.str("format") == "cslauncher-profile") { "Not a CS Launcher X profile export" }
+        require(root.str("format") == "cslauncher-profile") { "Not a Zero Launcher X profile export" }
         require((root.int("formatVersion") ?: 0) in 1..1) { "Unsupported profile export version" }
         val p = CsJson.decodeFromJsonElement(Profile.serializer(), root.obj("profile") ?: error("Missing profile"))
         // New identity; custom directories from another device are not trusted.

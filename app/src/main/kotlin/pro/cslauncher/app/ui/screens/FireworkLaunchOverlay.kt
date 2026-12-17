@@ -56,7 +56,7 @@ internal fun FireworkLaunchOverlay(
     val sparks = remember {
         val rng = Random(6721)
         val palette = listOf(
-            Color(0xFFB7D7F2), // Gold
+            Color(0xFFA855F7), // Gold
             Color(0xFFFF4040), // Crimson Red
             Color(0xFF55FF55), // Minecraft Lime/Emerald
             Color(0xFF55FFFF), // Diamond Aqua
@@ -239,7 +239,7 @@ internal fun FireworkLaunchOverlay(
                 if (bt < 0.32f) {
                     val flashAlpha = (1f - bt / 0.32f) * 0.88f
                     drawCircle(
-                        Brush.radialGradient(listOf(Color.White.copy(alpha = flashAlpha), Color(0xFFB7D7F2).copy(alpha = flashAlpha * 0.5f), Color.Transparent), apex, unit * 0.40f),
+                        Brush.radialGradient(listOf(Color.White.copy(alpha = flashAlpha), Color(0xFFA855F7).copy(alpha = flashAlpha * 0.5f), Color.Transparent), apex, unit * 0.40f),
                         radius = unit * 0.40f,
                         center = apex
                     )

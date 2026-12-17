@@ -243,7 +243,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback, NativeBridge.L
         val root = FrameLayout(this)
         root.addView(surface, FrameLayout.LayoutParams(-1, -1)); root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
         root.addView(menuView, FrameLayout.LayoutParams(-1, -1))
-        // CS Friends: new invites/requests/messages slide in at the top; tapping opens the menu's Friends tab.
+        // Zero Friends: new invites/requests/messages slide in at the top; tapping opens the menu's Friends tab.
         val friendsBanner = androidx.compose.ui.platform.ComposeView(this).apply {
             setContent {
                 val s = live.value

@@ -10,5 +10,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "CSLauncherX"
+rootProject.name = "ZeroLauncherX"
 include(":core", ":app", ":hostagent")

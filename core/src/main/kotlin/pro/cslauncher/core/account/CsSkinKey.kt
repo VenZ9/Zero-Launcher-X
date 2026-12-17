@@ -12,7 +12,7 @@ object CsSkinKey {
 /** A skin another CS launcher player published (PNG bytes as the backend returned them + their public hashes). */
 data class RemoteSkin(val name: String, val skin: ByteArray?, val slim: Boolean, val cape: ByteArray?, val skinHash: String?, val capeHash: String?)
 
-/** Where the local skin server finds other players' skins (the CS Friends backend in the app; fakes in tests). */
+/** Where the local skin server finds other players' skins (the Zero Friends backend in the app; fakes in tests). */
 interface RemoteSkinSource {
     /** Blocking; null when that player has not published a skin (or the lookup failed). */
     fun byName(name: String): RemoteSkin?

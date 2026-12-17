@@ -5,7 +5,7 @@ import pro.cslauncher.core.net.HttpTransport
 import java.io.IOException
 
 /**
- * Client for the CS Friends backend that CS Launcher Plus (CSL2) uses, so players of both launchers are friends of
+ * Client for the Zero Friends backend that CS Launcher Plus (CSL2) uses, so players of both launchers are friends of
  * each other: same Supabase project, same `rpc/cs_*` functions, same arguments. The session token travels in the
  * request body (`p_token`); this source distribution deliberately does not contain a client key. Requests stay disabled without configuration.
  */
@@ -46,7 +46,7 @@ class FriendsApi(private val http: HttpTransport, private val clientKey: String 
 
     /** Calls `rpc/<fn>` with [args]; returns the reply as an object (see [wrap]). */
     fun call(fn: String, args: JsonObject): JsonObject {
-        if (clientKey.isBlank()) throw ApiException("CS Friends is not configured in this build", 503)
+        if (clientKey.isBlank()) throw ApiException("Zero Friends is not configured in this build", 503)
         val requestHeaders = mapOf("apikey" to clientKey, "Authorization" to "Bearer $clientKey", "Accept" to "application/json")
         val (code, text) = http.postText("$BASE/rest/v1/rpc/$fn", args.toString(), "application/json", requestHeaders)
         if (code >= 400) throw ApiException(errorMessage(code, text), code)

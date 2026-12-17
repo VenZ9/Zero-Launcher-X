@@ -70,7 +70,7 @@ class CsEngineTest {
         assertEquals("My World", CsEngineStatus.parse("singleplayer\tMy World")!!.world)
         assertNull(CsEngineStatus.parse(""))
         assertEquals(CsEngineNotice("Invite", "Sam invited you"), CsEngineNotice.parse("Invite\nSam invited you"))
-        assertEquals(CsEngineNotice("CS Friends", "hello"), CsEngineNotice.parse("hello"))
+        assertEquals(CsEngineNotice("Zero Friends", "hello"), CsEngineNotice.parse("hello"))
     }
 
     @Test fun glfwKeysMapToMinecraftNames() {

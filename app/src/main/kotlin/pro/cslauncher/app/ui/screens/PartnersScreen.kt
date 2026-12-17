@@ -72,14 +72,14 @@ private fun PartnerOverview(open: () -> Unit) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("FEATURED PARTNER  /  OPTL", color = PartnerPurple, fontSize = 9.sp, letterSpacing = 1.6.sp)
                 Text("Official Pojav Tierlist", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("CS Launcher X × OPTL", color = Color(0xFFE6D8FF), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("Zero Launcher X × OPTL", color = Color(0xFFE6D8FF), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Text("Bringing the mobile Minecraft PvP community closer. Explore partner rankings, discover the top ten, and look up players across competitive gamemodes—without leaving your launcher.",
                     color = Color(0xFFC5C7D6), fontSize = 12.sp)
                 Text("VIEW RANKINGS  →", color = PartnerPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
         Text("Built around the community", color = p.text, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-        Text("OPTL is a community-run tierlist for mobile Minecraft PvP players, including Pojav and other Android launcher communities. This partnership gives CS Launcher X a dedicated place to discover their public standings, overall tiers and gamemode results.", color = p.textSecondary, fontSize = 12.sp)
+        Text("OPTL is a community-run tierlist for mobile Minecraft PvP players, including Pojav and other Android launcher communities. This partnership gives Zero Launcher X a dedicated place to discover their public standings, overall tiers and gamemode results.", color = p.textSecondary, fontSize = 12.sp)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Top 10", "Player search", "Gamemode tiers", "Skin profiles").forEach { Badge(it) }
         }

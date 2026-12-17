@@ -48,7 +48,7 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Frosted dark-glass radial emote wheel matching CS Launcher X's monochrome glassmorphism theme:
+ * Frosted dark-glass radial emote wheel matching Zero Launcher X's monochrome glassmorphism theme:
  * custom-drawn emote icons, live 3D character preview, drag-to-scrub slice highlight, and one-tap playback.
  */
 @Composable

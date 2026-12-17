@@ -19,9 +19,9 @@ The engine's first setup downloads official game resources; a CI build is not ph
 
 ---
 
-# CS Engine (Horizon) in CS Launcher X
+# CS Engine (Horizon) in Zero Launcher X
 
-CS Launcher X ships the same **CS Engine** as CS Launcher Plus (CSL2): a native, Rust-based engine (Horizon) for
+Zero Launcher X ships the same **CS Engine** as CS Launcher Plus (CSL2): a native, Rust-based engine (Horizon) for
 Minecraft **26.3** that runs without Java. It sits next to the normal Java launcher: CS Engine profiles are a profile
 type of their own, and Java profiles are unchanged.
 
@@ -50,13 +50,13 @@ the reason is shown.
   the profile folder, renderer, scale, account name/UUID and (for Microsoft accounts with a game profile) a session file
   in `dataDir/horizon/sessions` (mode 0600, deleted after 120 s). Offline and Ely.by accounts play offline with their
   name; the launcher says so.
-* **Controls.** The CS Launcher X touch overlay (same layouts and editor as the Java game) is drawn over the engine in
+* **Controls.** The Zero Launcher X touch overlay (same layouts and editor as the Java game) is drawn over the engine in
   its own window; input goes through `nativeHost*` (keys, look, cursor, buttons, scroll, text, hotbar taps). Gamepad,
   hardware keyboard and mouse work too.
 * **Menu.** Skin and cape (per profile, falling back to the launcher's offline skin; Microsoft keeps the official skin),
   voice chat microphone, control editor, report a problem, exit.
-* **Friends.** The engine runs its own CS Friends session (hosting, invites, Join World). Its notices show as normal
-  CS Friends notifications. Friends' *Join World* for a world hosted on a CS Engine (`engine = "horizon"`) opens a CS
+* **Friends.** The engine runs its own Zero Friends session (hosting, invites, Join World). Its notices show as normal
+  Zero Friends notifications. Friends' *Join World* for a world hosted on a CS Engine (`engine = "horizon"`) opens a CS
   Engine profile, exactly as CS Launcher Plus does, so players of both launchers meet.
 * **Discord.** Rich Presence shows "CS Engine · Minecraft 26.3" while it runs.
 * **Mods & packs.** Content → Mods for a CS Engine profile shows the engine's own list

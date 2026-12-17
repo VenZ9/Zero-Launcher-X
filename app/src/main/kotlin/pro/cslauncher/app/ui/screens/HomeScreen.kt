@@ -174,7 +174,7 @@ fun HomeScreen(
             }
         }
 
-        // ==================== 2. LEFT WING: FLOATING GAMING HUB ====================
+        // ==================== 2. LEFT WING: ACTIVE INSTANCE CARD ====================
         Column(
             Modifier.align(Alignment.CenterStart)
                 .width(wingWidth)
@@ -183,29 +183,48 @@ fun HomeScreen(
             verticalArrangement = Arrangement.Center
         ) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
             ) {
-                FloatingActionCapsule("folder", "Manager", "Mods, Packs & Shaders", p.accent) {
-                    onTab(Tab.MANAGER)
-                }
-                FloatingActionCapsule("user_add", "Accounts", "Manage Logins", p.accent) {
-                    onOpen(Overlay.Accounts)
-                }
-                FloatingActionCapsule("world", "Worlds", "Game Saves", p.accent) {
-                    onOpen(Overlay.Worlds)
-                }
-                FloatingActionCapsule("head", "Wardrobe", "Skins & Capes", p.accent) {
-                    val acc = ui.activeAccount
-                    if (acc != null) onOpen(Overlay.Skin(acc.id)) else onOpen(Overlay.Accounts)
-                }
-                FloatingActionCapsule("pickaxe", "Discover", "Mods & Shaders", p.accent) {
-                    onTab(Tab.BROWSE)
+                GlassCard(Modifier.fillMaxWidth(), padding = 10.dp, shape = RoundedCornerShape(20.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (profile != null) ProfileArt(profile, 38.dp, 24.dp)
+                        else Box(Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)).background(Color(0x35FFFFFF)), contentAlignment = Alignment.Center) {
+                            AppIcon("plus", size = 18.dp, tint = p.accent)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(profile?.name ?: "New instance", color = p.text, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(profile?.let { profileSubtitle(it) } ?: "Create your first setup", color = p.textSecondary, fontSize = 8.5.sp, lineHeight = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        Box(Modifier.size(26.dp).clip(CircleShape).background(Color(0x25FFFFFF)).pressable { onTab(Tab.PROFILES) }, contentAlignment = Alignment.Center) {
+                            AppIcon("edit", size = 12.dp, tint = p.textSecondary)
+                        }
+                    }
+                    Spacer(Modifier.height(7.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val crashed = profile?.lastRun?.outcome == pro.cslauncher.core.profile.RunOutcome.CRASHED ||
+                            profile?.lastRun?.outcome == pro.cslauncher.core.profile.RunOutcome.FAILED_TO_START
+                        StatusChip(if (crashed) "CRASHED" else "READY", if (crashed) p.danger else p.success)
+                        profile?.loader?.let { StatusChip(it.type.name, p.accent) }
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Text(playedAgo(profile?.lastPlayedAtMs), color = p.textMuted, fontSize = 8.5.sp, maxLines = 1)
+                    Spacer(Modifier.height(8.dp))
+                    ZeroPlayButton(
+                        label = label,
+                        icon = if (state == PlayState.INSTALL) "download" else if (profile == null) "plus" else "play",
+                        enabled = !busy,
+                        danger = state == PlayState.LAUNCH_FAILED || state == PlayState.REPAIR_REQUIRED,
+                        onClick = {
+                            if (profile == null) onTab(Tab.PROFILES)
+                            else { MinecraftSound.playRelease(); vm.primaryAction() }
+                        }
+                    )
                 }
             }
         }
 
-        // ==================== 3. RIGHT WING: FLOATING UTILITIES & SOCIAL ====================
+        // ==================== 3. RIGHT WING: FEATURE CARDS ====================
         Column(
             Modifier.align(Alignment.CenterEnd)
                 .width(wingWidth)
@@ -213,27 +232,36 @@ fun HomeScreen(
                 .padding(vertical = 4.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                FloatingActionCapsule("record", "Recordings", "Watch Videos", p.accent) {
-                    onOpen(Overlay.Content(ContentSection.RECORDINGS))
-                }
-                FloatingActionCapsule("gamepad", "Controls", "Touch & Keys", p.accent) {
-                    onOpen(Overlay.Controls)
-                }
-                FloatingActionCapsule("download", "Controls Hub", "Pack Marketplace", p.accent) {
-                    onOpen(Overlay.ControlsBrowser)
-                }
-                FloatingActionCapsule("group", "Friends", "LAN & Online", p.accent) {
-                    onTab(Tab.FRIENDS)
-                }
-                FloatingActionCapsule("list", "Profiles", "All Setups", p.accent) {
-                    onTab(Tab.PROFILES)
-                }
-                FloatingActionCapsule("camera", "Captures", "Screenshots", p.accent) {
-                    onOpen(Overlay.Content(ContentSection.SCREENSHOTS))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("FEATURE CARDS", color = p.text, fontWeight = FontWeight.Black, fontSize = 9.sp, letterSpacing = 0.6.sp, maxLines = 1)
+                Spacer(Modifier.weight(1f))
+                Text("See all ›", color = p.textSecondary, fontSize = 8.sp, maxLines = 1, modifier = Modifier.pressable { onTab(Tab.BROWSE) })
+            }
+            Spacer(Modifier.height(5.dp))
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                val featureCards = listOf<Triple<String, String, () -> Unit>>(
+                    Triple("pickaxe", "Mods", { onTab(Tab.MANAGER) }),
+                    Triple("folder", "Packs", { onTab(Tab.MANAGER) }),
+                    Triple("world", "Worlds", { onOpen(Overlay.Worlds) }),
+                    Triple("gamepad", "Controls", { onOpen(Overlay.Controls) }),
+                    Triple("layers", "Control packs", { onOpen(Overlay.ControlsBrowser) }),
+                    Triple("bolt", "OptiFine", { onOpen(Overlay.OptiFine(profile?.id)) }),
+                    Triple("head", "Skins", { val acc = ui.activeAccount; if (acc != null) onOpen(Overlay.Skin(acc.id)) else onOpen(Overlay.Accounts) }),
+                    Triple("link", "Servers", { onTab(Tab.SERVERS) }),
+                    Triple("record", "Videos", { onOpen(Overlay.Content(ContentSection.RECORDINGS)) }),
+                    Triple("camera", "Shots", { onOpen(Overlay.Content(ContentSection.SCREENSHOTS)) }),
+                    Triple("terminal", "Logs", { onOpen(Overlay.Logs) }),
+                )
+                val twoCols = wingWidth >= 170.dp
+                if (twoCols) {
+                    featureCards.chunked(2).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                            row.forEach { (icon, title, action) -> FeatureCard(icon, title, Modifier.weight(1f), action) }
+                            if (row.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                } else {
+                    featureCards.forEach { (icon, title, action) -> FeatureCard(icon, title, Modifier.fillMaxWidth(), action) }
                 }
             }
         }
@@ -299,22 +327,28 @@ fun HomeScreen(
                 }
             }
 
-            // Palette-matched smoky glass capsule; no metal panel or yellow accent.
-            ForgedPlayButton(
-                label = label,
-                icon = if (state == PlayState.INSTALL) "download" else if (profile == null) "plus" else "play",
-                enabled = !busy,
-                danger = state == PlayState.LAUNCH_FAILED || state == PlayState.REPAIR_REQUIRED,
-                onClick = {
-                    if (profile == null) onTab(Tab.PROFILES)
-                    else { MinecraftSound.playRelease(); vm.primaryAction() }
-                },
-                modifier = Modifier.fillMaxWidth()
-            )
-
             // Real-time Download / Install Progress Bar
             job?.let {
                 FlowProgress(it.fraction, it.phase(), Modifier.fillMaxWidth().padding(top = 4.dp), height = 4.dp)
+            }
+
+            Spacer(Modifier.height(4.dp))
+
+            // CREATE PROFILE bar (the reference's light bar with the violet + key)
+            Row(
+                Modifier.fillMaxWidth().height(34.dp)
+                    .clip(RoundedCornerShape(17.dp))
+                    .background(Color(0xE6EDE7F6))
+                    .border(1.dp, Color(0x55FFFFFF), RoundedCornerShape(17.dp))
+                    .pressable { onTab(Tab.PROFILES) }
+                    .padding(start = 14.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("CREATE PROFILE", color = Color(0xFF150F1E), fontWeight = FontWeight.Black, fontSize = 11.sp, letterSpacing = 0.8.sp, maxLines = 1)
+                Spacer(Modifier.weight(1f))
+                Box(Modifier.size(26.dp).clip(RoundedCornerShape(9.dp)).background(p.accent), contentAlignment = Alignment.Center) {
+                    AppIcon("plus", size = 15.dp, tint = Color.White)
+                }
             }
 
             Spacer(Modifier.height(4.dp))
@@ -476,39 +510,71 @@ fun HomeScreen(
     }
 }
 
-/** Floating glass action capsule with crystal specular rim and fluid iOS spring press bounce. */
+/** "Played 6 d ago" line under the instance chips. */
+private fun playedAgo(ms: Long?): String {
+    if (ms == null || ms <= 0) return "Never played"
+    val days = (System.currentTimeMillis() - ms) / 86_400_000L
+    return when {
+        days <= 0 -> "Played today"
+        days == 1L -> "Played 1 d ago"
+        else -> "Played $days d ago"
+    }
+}
+
+/** Small coloured state pill (READY / CRASHED / loader name). */
 @Composable
-private fun FloatingActionCapsule(
-    icon: String,
-    title: String,
-    subtitle: String,
-    color: Color,
-    onClick: () -> Unit
-) {
+private fun StatusChip(label: String, color: Color) {
+    Text(
+        label.uppercase(),
+        color = color,
+        fontWeight = FontWeight.Bold,
+        fontSize = 7.5.sp,
+        letterSpacing = 0.5.sp,
+        maxLines = 1,
+        modifier = Modifier
+            .clip(RoundedCornerShape(7.dp))
+            .background(color.copy(alpha = 0.18f))
+            .border(1.dp, color.copy(alpha = 0.45f), RoundedCornerShape(7.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    )
+}
+
+/** The violet Play key of the instance card. */
+@Composable
+private fun ZeroPlayButton(label: String, icon: String, enabled: Boolean, danger: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.fillMaxWidth().height(38.dp)
+            .clip(shape)
+            .background(Brush.horizontalGradient(if (danger) listOf(p.danger, Color(0xFFB03A4A)) else listOf(Color(0xFFB46BF7), p.accent2)))
+            .border(1.dp, Color.White.copy(alpha = 0.22f), shape)
+            .pressable(enabled = enabled, scaleTo = 0.97f, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        AppIcon(icon, size = 14.dp, tint = Color.White)
+        Spacer(Modifier.width(6.dp))
+        Text(label, color = Color.White, fontWeight = FontWeight.Black, fontSize = 11.sp, letterSpacing = 1.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** One pill of the Feature Cards grid. */
+@Composable
+private fun FeatureCard(icon: String, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
-        Modifier.fillMaxWidth()
-            .heightIn(min = 40.dp)
-            .pressable(scaleTo = 0.94f, onClick = onClick)
-            .clip(RoundedCornerShape(14.dp))
+        modifier.height(32.dp)
+            .clip(RoundedCornerShape(11.dp))
             .background(Color(0x35000000))
-            .border(1.dp, Color(0x22FFFFFF), RoundedCornerShape(14.dp))
-            .padding(horizontal = 8.dp, vertical = 5.dp),
+            .border(1.dp, Color(0x22FFFFFF), RoundedCornerShape(11.dp))
+            .pressable(scaleTo = 0.95f, onClick = onClick)
+            .padding(horizontal = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            Modifier.size(26.dp)
-                .clip(CircleShape)
-                .background(Color(0x25FFFFFF)),
-            contentAlignment = Alignment.Center
-        ) {
-            AppIcon(icon, size = 13.dp, tint = color)
-        }
-        Spacer(Modifier.width(7.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, color = p.text, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, color = p.textMuted, fontSize = 7.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        AppIcon(icon, size = 13.dp, tint = p.accent)
+        Spacer(Modifier.width(5.dp))
+        Text(label, color = p.text, fontSize = 9.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

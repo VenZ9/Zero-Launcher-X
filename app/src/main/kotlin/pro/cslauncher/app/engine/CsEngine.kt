@@ -44,7 +44,7 @@ object CsEngine {
 
     /** Why the CS Engine cannot be used here (null = it can). */
     fun unsupportedReason(ctx: Context): String? = when {
-        !isBundled(ctx) -> "This build of CS Launcher X was made without the CS Engine."
+        !isBundled(ctx) -> "This build of Zero Launcher X was made without the CS Engine."
         Build.VERSION.SDK_INT < CsEngineSpec.MIN_SDK -> "The CS Engine needs Android 9 or newer."
         !Build.SUPPORTED_64_BIT_ABIS.contains(CsEngineSpec.ABI) -> "The CS Engine needs a 64-bit ARM (arm64-v8a) device."
         else -> null

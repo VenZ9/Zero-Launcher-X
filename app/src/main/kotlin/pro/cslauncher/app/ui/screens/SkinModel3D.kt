@@ -132,7 +132,7 @@ internal fun SkinModel3D(
             // Vertical Beacon light beam behind the player
             drawRect(
                 Brush.horizontalGradient(
-                    listOf(Color.Transparent, Color(0x28B7D7F2), Color(0x4055FFFF), Color(0x28B7D7F2), Color.Transparent),
+                    listOf(Color.Transparent, Color(0x28A855F7), Color(0x4055FFFF), Color(0x28A855F7), Color.Transparent),
                     startX = cx - scale * 7.5f,
                     endX = cx + scale * 7.5f
                 ),
@@ -141,7 +141,7 @@ internal fun SkinModel3D(
             )
             drawCircle(
                 Brush.radialGradient(
-                    listOf(Color(0x66B7D7F2), Color(0x2E55FFFF), Color.Transparent),
+                    listOf(Color(0x66A855F7), Color(0x2E55FFFF), Color.Transparent),
                     center = Offset(cx, cy),
                     radius = scale * (16f + pulse * 2.4f)
                 ),
@@ -159,7 +159,7 @@ internal fun SkinModel3D(
                 size = androidx.compose.ui.geometry.Size(scale * (15.6f + pulse * 2.4f), scale * 2.8f)
             )
             drawOval(
-                color = Color(0xDDB7D7F2),
+                color = Color(0xDDA855F7),
                 topLeft = Offset(cx - scale * (6.4f + pulse * 1.6f), groundY - scale * 1.05f),
                 size = androidx.compose.ui.geometry.Size(scale * (12.8f + pulse * 3.2f), scale * 2.1f),
                 style = Stroke(width = (scale * 0.22f).coerceAtLeast(1.4f))
@@ -180,7 +180,7 @@ internal fun SkinModel3D(
                 val alpha = (1f - u) * 0.90f
                 val pSize = scale * (0.40f + (1f - u) * 0.36f)
                 val col = when (i % 3) {
-                    0 -> Color(0xFFB7D7F2)
+                    0 -> Color(0xFFA855F7)
                     1 -> Color(0xFF55FFFF)
                     else -> Color(0xFFFF8A2B)
                 }
@@ -216,7 +216,7 @@ internal fun SkinModel3D(
             val sweep = ((downloadFraction ?: 0.35f).coerceIn(0.06f, 1f)) * 360f
             val startAng = if (downloadFraction == null) normT * 360f else -90f
             drawArc(
-                color = Color(0xEEB7D7F2),
+                color = Color(0xEEA855F7),
                 startAngle = startAng,
                 sweepAngle = sweep,
                 useCenter = false,
@@ -233,7 +233,7 @@ internal fun SkinModel3D(
                 val dy = cy - scale * 16f + u * scale * 20f
                 val alpha = kotlin.math.sin(u * PI.toFloat()).coerceIn(0f, 1f) * 0.85f
                 val cubeSz = scale * (0.55f + (1f - u) * 0.35f)
-                val col = if (i % 2 == 0) Color(0xFFB7D7F2) else Color(0xFFE4E6EC)
+                val col = if (i % 2 == 0) Color(0xFFA855F7) else Color(0xFFE4E6EC)
                 drawRect(
                     color = col.copy(alpha = alpha),
                     topLeft = Offset(dx - cubeSz / 2f, dy - cubeSz / 2f),

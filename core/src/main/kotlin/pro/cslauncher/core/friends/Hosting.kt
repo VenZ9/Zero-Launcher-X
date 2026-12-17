@@ -57,7 +57,7 @@ data class HostSettings(
         const val ACCESS_ANYONE = 0; const val ACCESS_FRIENDS = 1; const val ACCESS_INVITED = 2
         const val JAVA_DEFAULT_MAX = 8
         const val JAVA_MAX_PLAYERS = 512
-        /** CS Launcher X world-host ceiling, including the host. Stored legacy values are preserved. */
+        /** Zero Launcher X world-host ceiling, including the host. Stored legacy values are preserved. */
         const val X_MAX_PLAYERS = 12
         val X_STEPS = intArrayOf(2, 3, 4, 5, 6, 8, 10, 12)
         const val NO_LIMIT = 0
@@ -75,7 +75,7 @@ data class HostSettings(
         const val REFUSE_INVITED = "This world is open to invited players only."
 
         fun accessLabel(a: Int) = when (a) { ACCESS_FRIENDS -> "CS friends only"; ACCESS_INVITED -> "Invited players only"; else -> "Anyone with the address" }
-        fun iconLabel(i: Int) = when (i) { ICON_PROFILE -> "Profile icon"; ICON_CUSTOM -> "Custom ($CUSTOM_ICON)"; else -> "CS Launcher X" }
+        fun iconLabel(i: Int) = when (i) { ICON_PROFILE -> "Profile icon"; ICON_CUSTOM -> "Custom ($CUSTOM_ICON)"; else -> "Zero Launcher X" }
         fun relayPriorityLabel(p: Int) = if (p == PRIORITY_E4MC) "e4mc" else "CS Relay"
 
         /** Null when the text is empty or not `host:port` (port 1..65535); else the value for the native side. */

@@ -126,7 +126,7 @@ object MinecraftSound {
     /** Alias for backwards compatibility. */
     fun playNote() = playClick()
 
-    /** Plays CS Launcher X startup chime once on launch. */
+    /** Plays Zero Launcher X startup chime once on launch. */
     fun playStartup(context: Context) {
         if (startupPlayed) return
         startupPlayed = true

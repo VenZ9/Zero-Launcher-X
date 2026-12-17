@@ -11,41 +11,41 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Dark monochrome glass (Round 9, simple font and icons since Round 10). Smoky translucent white surfaces over a near-black field, white text in three
- * strengths, and exactly one accent (cool ice blue) for Play, primary actions, selection and progress. Danger/warning are
- * used only for real problems. Pixel font (AppFont) everywhere.
+ * Zero Launcher X: Obsidian surfaces with Electric Violet accents. Smoky translucent violet-tinted glass over a
+ * near-black field, white text in three strengths, and exactly one accent (electric violet) for Play, primary
+ * actions, selection and progress. Danger/warning are used only for real problems.
  */
 @Immutable
 data class CsPalette(
-    val text: Color = Color(0xFFF4F5F7),
-    val textSecondary: Color = Color(0xFFB4B7BF),
-    val textMuted: Color = Color(0xFF7D818B),
+    val text: Color = Color(0xFFF5F2FA),
+    val textSecondary: Color = Color(0xFFB8B0C4),
+    val textMuted: Color = Color(0xFF837B90),
     /** The single accent. */
-    val accent: Color = Color(0xFFB7D7F2),
+    val accent: Color = Color(0xFFA855F7),
     /** Slightly deeper accent, only for the pressed/edge shade of accent surfaces. */
-    val accent2: Color = Color(0xFF7394B5),
+    val accent2: Color = Color(0xFF6D28D9),
     /** Text/icons drawn on top of the accent. */
-    val onAccent: Color = Color(0xFFF1F6FC),
+    val onAccent: Color = Color(0xFFFFFFFF),
     val success: Color = Color(0xFF6FE3A5),
     val danger: Color = Color(0xFFFF7A7A),
     val warning: Color = Color(0xFFF2C46D),
-    val info: Color = Color(0xFFC9CCD3),
+    val info: Color = Color(0xFFC9C0D6),
     /** Card fill: smoky translucent frosted glass. */
-    val glass: Color = Color(0x33181A22),
+    val glass: Color = Color(0x33181222),
     /** Popups (dialogs, download panel, game menu, dock): frosted glass overlay. */
-    val glassStrong: Color = Color(0x7512141C),
+    val glassStrong: Color = Color(0x75110C1A),
     /** Recessed fill: text fields, tracks, log views. */
     val inset: Color = Color(0x35000000),
     /** Light rim along glass edges. */
     val stroke: Color = Color(0x33FFFFFF),
     val shadow: Color = Color(0xFF000000),
-    val background: Color = Color(0xFF0B0E13),
+    val background: Color = Color(0xFF0A0710),
     val reduceTransparency: Boolean = false,
 )
 
 val DarkGlass = CsPalette()
 /** Same colours with solid surfaces for people who asked for less transparency. */
-val DarkGlassOpaque = CsPalette(glass = Color(0xFF1C222C), glassStrong = Color(0xFF171D27), reduceTransparency = true)
+val DarkGlassOpaque = CsPalette(glass = Color(0xFF1C1428), glassStrong = Color(0xFF150F20), reduceTransparency = true)
 
 /** Kept for older call sites/tests that referenced the light palette by name. */
 val LightGlass = DarkGlass
@@ -73,8 +73,8 @@ fun CsTheme(reduceTransparency: Boolean, reduceMotion: Boolean, content: @Compos
     val p = if (reduceTransparency) DarkGlassOpaque else DarkGlass
     val scheme = darkColorScheme(
         primary = p.accent, onPrimary = p.onAccent, secondary = p.accent2, background = p.background, onBackground = p.text,
-        surface = Color(0xFF16171B), onSurface = p.text, surfaceVariant = Color(0xFF1F2025), onSurfaceVariant = p.textSecondary,
-        outline = Color(0xFF3A3C43), outlineVariant = Color(0xFF2A2B31), error = p.danger,
+        surface = Color(0xFF171221), onSurface = p.text, surfaceVariant = Color(0xFF221A2E), onSurfaceVariant = p.textSecondary,
+        outline = Color(0xFF3D3348), outlineVariant = Color(0xFF2D2438), error = p.danger,
     )
     // The system font is narrower than the old pixel font the sizes were tuned for; a slightly larger font scale keeps
     // small labels readable on phones without touching every call site.

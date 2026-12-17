@@ -71,7 +71,7 @@ fun CsEngineCreateInfo(vm: LauncherViewModel, unsupported: String?, modifier: Mo
         Spacer(Modifier.height(10.dp))
         listOf(
             "bolt" to "Native engine made for phones: no Java runtime, renderer setup or memory tuning.",
-            "group" to "CS Friends, world hosting and Join World work inside the engine, with CS Launcher Plus players too.",
+            "group" to "Zero Friends, world hosting and Join World work inside the engine, with CS Launcher Plus players too.",
             "pickaxe" to "Built-in mods, .hmod mods and resource packs from the CS Engine mod list.",
             "head" to "Your skin and cape, voice chat with the microphone, and these touch controls.",
             "download" to "The game resources download once (about the size of a Minecraft install) and are shared by every CS Engine profile.",

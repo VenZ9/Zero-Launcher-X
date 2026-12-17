@@ -17,7 +17,7 @@ class LinkerNamespaceTest {
         assertEquals(FailureKind.MISSING_NATIVE, d.kind)
         assertTrue(d.confidence > 0.9)
         assertTrue("(anonymous)" in d.explanation)
-        assertTrue("update CS Launcher X" in d.explanation, d.explanation)
+        assertTrue("update Zero Launcher X" in d.explanation, d.explanation)
         assertTrue(d.repairs.none { it == RepairAction.RebuildNatives }, "rebuilding natives cannot fix a namespace block")
     }
 

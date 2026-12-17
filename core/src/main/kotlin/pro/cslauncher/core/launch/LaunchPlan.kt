@@ -108,19 +108,19 @@ class LaunchPlanner(private val dirs: LauncherDirs, private val platform: Platfo
         val vanillaVma: Path? = if (!vanillaVulkan) null else {
             val ver = input.lwjglComponent?.lwjglVersion ?: throw LaunchPlanException("LWJGL Android component is not installed")
             val extras = input.extras ?: throw LaunchPlanException("Minecraft's Vulkan renderer needs the Android extras component. " +
-                "Reinstall or update CS Launcher X so its bundled components are installed again.")
+                "Reinstall or update Zero Launcher X so its bundled components are installed again.")
             val dir = AndroidExtras.vmaRoot(extras).resolve(ver)
             if (!Files.isRegularFile(dir.resolve("liblwjgl_vma.so"))) throw LaunchPlanException("No Android build of LWJGL Vulkan Memory Allocator $ver is installed " +
-                "(have ${AndroidExtras.vmaVersions(extras).joinToString().ifEmpty { "none" }}). Set Graphics API to OpenGL, or update CS Launcher X.")
+                "(have ${AndroidExtras.vmaVersions(extras).joinToString().ifEmpty { "none" }}). Set Graphics API to OpenGL, or update Zero Launcher X.")
             dir
         }
         val vmaDir: Path? = vanillaVma ?: vk.modules["lwjgl-vma"]?.let { bundledVer ->
             val ver = if (fabricLwjglOverrides.isNotEmpty()) input.lwjglComponent!!.lwjglVersion!! else bundledVer
             val extras = input.extras ?: throw LaunchPlanException("${vk.mods.joinToString()} renders with Vulkan, which needs the Android extras component. " +
-                "Reinstall or update CS Launcher X so its bundled components are installed again.")
+                "Reinstall or update Zero Launcher X so its bundled components are installed again.")
             val dir = AndroidExtras.vmaRoot(extras).resolve(ver)
             if (!Files.isRegularFile(dir.resolve("liblwjgl_vma.so"))) throw LaunchPlanException("${vk.mods.joinToString()} bundles LWJGL Vulkan Memory Allocator $ver. " +
-                "CS Launcher X has Android builds for LWJGL ${AndroidExtras.vmaVersions(extras).joinToString().ifEmpty { "(none)" }}: " +
+                "Zero Launcher X has Android builds for LWJGL ${AndroidExtras.vmaVersions(extras).joinToString().ifEmpty { "(none)" }}: " +
                 "install a release of the mod made for this Minecraft version, or remove it to play with OpenGL.")
             dir
         }
@@ -160,7 +160,7 @@ class LaunchPlanner(private val dirs: LauncherDirs, private val platform: Platfo
             "resolution_width" to input.width.toString(),
             "resolution_height" to input.height.toString(),
             "natives_directory" to nativesDir.toAbsolutePath().toString(),
-            "launcher_name" to "CS Launcher X",
+            "launcher_name" to "Zero Launcher X",
             "launcher_version" to input.launcherVersion,
             "classpath" to classpath.joinToString(File.pathSeparator),
             "classpath_separator" to File.pathSeparator,
@@ -176,7 +176,7 @@ class LaunchPlanner(private val dirs: LauncherDirs, private val platform: Platfo
         if (meta.jvmArguments.isNotEmpty()) jvm += ArgumentBuilder.expand(meta.jvmArguments, platform, features).map(::sub)
         else { jvm += "-Djava.library.path=${values["natives_directory"]}"; jvm += "-cp"; jvm += values.getValue("classpath") }
         meta.logging?.let { lg -> if (Files.isRegularFile(dirs.logConfigs.resolve(lg.fileId))) jvm += sub(lg.argument) }
-        jvm += "-Dminecraft.launcher.brand=CS Launcher X"
+        jvm += "-Dminecraft.launcher.brand=Zero Launcher X"
         jvm += "-Dminecraft.launcher.version=${input.launcherVersion}"
         jvm += "-Dlog4j2.formatMsgNoLookups=true"
         jvm += "-Djava.io.tmpdir=${input.sessionDir.resolve("tmp").toAbsolutePath()}"
@@ -212,7 +212,7 @@ class LaunchPlanner(private val dirs: LauncherDirs, private val platform: Platfo
                 jvm += "-Dorg.lwjgl.vulkan.libname=${shim.resolveSibling("libcsvulkan.so").toAbsolutePath()}"
                 if ("lwjgl-shaderc" in vk.modules && jvm.none { it.startsWith("-Dorg.lwjgl.shaderc.libname=") }) {
                     val sc = input.shadercLibrary?.takeIf { Files.isRegularFile(it) } ?: throw LaunchPlanException("${vk.mods.joinToString()} compiles shaders with shaderc, " +
-                        "which comes with the LWJGL 3.4 Android component. Reinstall or update CS Launcher X so its bundled components are installed again.")
+                        "which comes with the LWJGL 3.4 Android component. Reinstall or update Zero Launcher X so its bundled components are installed again.")
                     jvm += "-Dorg.lwjgl.shaderc.libname=${sc.toAbsolutePath()}"
                 }
             }
@@ -249,7 +249,7 @@ class LaunchPlanner(private val dirs: LauncherDirs, private val platform: Platfo
         val usesVulkan = platform.isAndroid && (vk.usesVulkan || vanillaVulkan)
         val vulkanDriver = if (!usesVulkan) null else (g?.driver ?: VulkanReport.SYSTEM)
         if (vulkanDriver == VulkanReport.TURNIP) {
-            val dir = input.turnipDir ?: throw LaunchPlanException("The Mesa Turnip driver is not installed. Choose the system Vulkan driver, or reinstall CS Launcher X.")
+            val dir = input.turnipDir ?: throw LaunchPlanException("The Mesa Turnip driver is not installed. Choose the system Vulkan driver, or reinstall Zero Launcher X.")
             env["CS_VK_DRIVER"] = "turnip"; env["CS_TURNIP_DIR"] = dir.toAbsolutePath().toString()
         }
         val logFile = input.sessionDir.resolve("game-output.log")

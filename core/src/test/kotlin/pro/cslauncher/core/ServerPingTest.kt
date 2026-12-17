@@ -78,7 +78,7 @@ class ServerPingTest {
         assertEquals(37, mp.partySize); assertEquals(100, mp.partyMax); assertNotNull(mp.partyId)
         assertFalse(mp.partyId!!.contains("hypixel"))
         assertEquals("https://x/head.png", mp.smallImage); assertTrue(mp.smallText!!.startsWith("Playing as Steve"))
-        assertEquals("CS Launcher X · Hypixel · mc.hypixel.net · 37/100 online · Best Server", mp.largeText)
+        assertEquals("Zero Launcher X · Hypixel · mc.hypixel.net · 37/100 online · Best Server", mp.largeText)
 
         val hidden = PresenceComposer.compose(PresenceInput(Scene.MULTIPLAYER, info, place = Place(Scene.MULTIPLAYER, host = "play.example.net", port = 25565), showServerAddress = false))
         assertFalse(hidden.details.contains("example")); assertFalse(hidden.largeText.contains("example"))

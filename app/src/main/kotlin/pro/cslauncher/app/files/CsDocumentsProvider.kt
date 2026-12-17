@@ -22,7 +22,7 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Shows the launcher's game folder as "CS Launcher X" in the phone's Files app (the system document browser) and in
+ * Shows the launcher's game folder as "Zero Launcher X" in the phone's Files app (the system document browser) and in
  * every "pick a file" dialog, like a storage device. Since Android 11 file managers cannot open Android/data, so
  * without this there is no way to copy mods, worlds, resource packs or screenshots in and out.
  *

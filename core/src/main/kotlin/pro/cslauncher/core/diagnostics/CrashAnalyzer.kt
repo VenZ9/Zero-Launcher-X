@@ -52,7 +52,7 @@ object CrashAnalyzer {
         RuleDef(FailureKind.INVALID_JVM_ARGUMENT, Regex("Unrecognized (?:VM )?option '([^']+)'|Unrecognized option: (\\S+)|Invalid maximum heap size: (\\S+)"), 0.95,
             { m -> "The JVM rejected the argument '${m.groupValues.drop(1).first { it.isNotEmpty() }}'." }, { m -> listOf(RepairAction.RemoveJvmArgument(m.groupValues.drop(1).first { it.isNotEmpty() })) }),
         RuleDef(FailureKind.MISSING_NATIVE, Regex("Could not find agent library (\\S+) on the library path"), 0.97,
-            { "The Java agent used for offline skins or Ely.by (java.lang.instrument) could not be loaded by the runtime. Update CS Launcher X; it now loads the agent by its full path." },
+            { "The Java agent used for offline skins or Ely.by (java.lang.instrument) could not be loaded by the runtime. Update Zero Launcher X; it now loads the agent by its full path." },
             { emptyList() }),
         RuleDef(FailureKind.MISSING_NATIVE, Regex("UnsatisfiedLinkError:? (.{0,160})|Failed to locate library: (\\S+)|dlopen failed: (.{0,160})"), 0.85,
             { m -> "A native library could not be loaded: ${m.groupValues.drop(1).first { it.isNotEmpty() }.trim()}" }, { listOf(RepairAction.RebuildNatives, RepairAction.SuggestRenderer("native library failed to load")) }),
@@ -83,7 +83,7 @@ object CrashAnalyzer {
             { "The account session is invalid or expired." }, { listOf(RepairAction.SignInAgain) }),
         RuleDef(FailureKind.HEAP_POINTER_TAGGING, Regex("Pointer tag for 0x[0-9a-fA-F]+ was truncated"), 0.95,
             { "Android aborted the game because native code freed a heap pointer whose Android 11+ tag had been removed. " +
-              "CS Launcher X now turns heap pointer tagging off for the game. Update the launcher and launch again." }, { emptyList() }),
+              "Zero Launcher X now turns heap pointer tagging off for the game. Update the launcher and launch again." }, { emptyList() }),
         RuleDef(FailureKind.NATIVE_CRASH, Regex("A fatal error has been detected by the Java Runtime Environment|SIGSEGV|SIGBUS|SIGABRT|Fatal signal \\d+"), 0.7,
             { "A native component crashed (driver, renderer or JVM)." }, { listOf(RepairAction.SuggestRenderer("native crash")) }),
     )
@@ -135,7 +135,7 @@ object CrashAnalyzer {
             val fn = "${frame.groupValues[1]}.${frame.groupValues[2]}"
             return Diagnosis(FailureKind.AUDIO_ENGINE, 0.95,
                 "Minecraft's sound engine (OpenAL) crashed calling $fn, which the OpenAL library does not provide. This is not a " +
-                "renderer problem, and changing the renderer, RAM or JVM flags does not help. Update CS Launcher X: it ships " +
+                "renderer problem, and changing the renderer, RAM or JVM flags does not help. Update Zero Launcher X: it ships " +
                 "OpenAL Soft 1.24.3, which has the ALC_SOFT_system_events functions Minecraft 26.3 and newer call.",
                 lines.subList(maxOf(0, i - 1), minOf(lines.size, i + 4)).map { it.take(300) }, emptyList())
         }
@@ -147,7 +147,7 @@ object CrashAnalyzer {
 
     /**
      * Minecraft 26.1+ found no usable graphics backend: the renderer library could not be loaded or set up (dlopen
-     * error, missing EGL config, ...). CS Launcher X's GLFW prints the exact cause as "[CSLauncher] OpenGL backend failed"
+     * error, missing EGL config, ...). Zero Launcher X's GLFW prints the exact cause as "[CSLauncher] OpenGL backend failed"
      * (that line alone is not a failure: a Vulkan game works without the OpenGL backend).
      */
     /** LTW prints one of these and then abort()s the process when it cannot start (proc.c / egl.c). */
@@ -191,7 +191,7 @@ object CrashAnalyzer {
         val fix = lines.firstNotNullOfOrNull { fixStatus.find(it)?.groupValues?.get(1)?.trim() }
         val ns = namespaceBlock.find(lines[i])!!.groupValues[1].ifEmpty { "(anonymous)" }
         val tail = when {
-            fix == null -> " This launch ran without the LWJGL linker fix: update CS Launcher X and play again."
+            fix == null -> " This launch ran without the LWJGL linker fix: update Zero Launcher X and play again."
             fix.startsWith("ok") -> " The LWJGL linker fix was applied ($fix) but something still loaded a library from the wrong namespace. Share this report."
             else -> " The LWJGL linker fix could not be applied on this device ($fix). Share this report."
         }

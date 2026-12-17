@@ -1,5 +1,5 @@
 /*
- * CS Launcher X / Zalith Launcher 2 Gyroscope Engine
+ * Zero Launcher X / Zalith Launcher 2 Gyroscope Engine
  * Full port of ZalithLauncher2's GyroscopeReader with ring-buffer smoothing and deadzone threshold filtering.
  */
 package pro.cslauncher.app.control.gyroscope

@@ -17,7 +17,7 @@ import pro.cslauncher.app.ui.MainActivity
 import pro.cslauncher.core.friends.FriendNote
 
 /**
- * CS Friends → Android notifications, with CS Launcher Plus's rules: every world invite, friend request and
+ * Zero Friends → Android notifications, with CS Launcher Plus's rules: every world invite, friend request and
  * "hosting again" note rings; chat messages only ring for pinned friends, and never for the chat open on screen.
  * Invites and hosting notes carry a Join action that starts the game straight into the world.
  */
@@ -45,7 +45,7 @@ object FriendsNotifier {
 
     fun ensureChannel() {
         val nm = Services.app.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "CS Friends", NotificationManager.IMPORTANCE_HIGH).apply {
+        nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Zero Friends", NotificationManager.IMPORTANCE_HIGH).apply {
             description = "Messages from pinned friends, world invites and friend requests"
         })
     }
@@ -72,7 +72,7 @@ object FriendsNotifier {
         }
         val b = NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_friends)
-            .setContentTitle(n.title.ifEmpty { "CS Friends" })
+            .setContentTitle(n.title.ifEmpty { "Zero Friends" })
             .setContentText(n.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(n.body))
             .setCategory(if (n.kind == FriendNote.Kind.MESSAGE) NotificationCompat.CATEGORY_MESSAGE else NotificationCompat.CATEGORY_SOCIAL)

@@ -31,7 +31,7 @@ The branch builds privately and automatically publishes a separate GitHub prerel
 
 Implement and test the launcher/engine ABI, verified libraries and dependencies,
 resource installer, accounts, controls, surface/lifecycle, isolated profile
-storage, crash reports and CS Friends/e4mc. Verify real native `.smod` build and
+storage, crash reports and Zero Friends/e4mc. Verify real native `.smod` build and
 activation as well as actual ARM64 Android gameplay. Review upstream Sunrise
 licensing and whole-product launcher obligations, including public complete
 corresponding source, before distributing any Sunrise-based launcher or engine.

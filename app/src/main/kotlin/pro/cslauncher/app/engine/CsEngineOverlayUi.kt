@@ -42,7 +42,7 @@ interface CsEngineMenuHost {
     val virtualMouse: MutableState<Boolean>
     val controlsHidden: MutableState<Boolean>
     val gyroSettings: MutableState<pro.cslauncher.core.settings.GyroSettings>
-    /** State of the floating CS Launcher X logo button, changeable without leaving the game. */
+    /** State of the floating Zero Launcher X logo button, changeable without leaving the game. */
     val showMenuHandle: MutableState<Boolean>
     val menuHandleSizeDp: MutableState<Float>
     fun updateMenuHandle(show: Boolean, sizeDp: Float)
@@ -161,7 +161,7 @@ private fun EngineMenu(host: CsEngineMenuHost) {
                     }
                     pro.cslauncher.app.game.InGameGroup("Floating menu button", "settings") {
                         SwitchRow(
-                            "Show CS Launcher X button", "Drag it anywhere, tap to open this menu",
+                            "Show Zero Launcher X button", "Drag it anywhere, tap to open this menu",
                             host.showMenuHandle.value,
                         ) { v -> host.updateMenuHandle(v, host.menuHandleSizeDp.value) }
                         if (host.showMenuHandle.value) {

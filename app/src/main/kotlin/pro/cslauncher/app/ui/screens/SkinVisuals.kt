@@ -233,7 +233,7 @@ fun OfflineSkinPage(vm: LauncherViewModel, account: Account, onBack: () -> Unit)
     }
     val controls: @Composable () -> Unit = {
         Text("MAKE IT YOURS.", color = p.text, fontSize = 23.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-        Text("CS Launcher X  /  Character studio", color = p.textMuted, fontSize = 10.sp, modifier = Modifier.padding(top = 3.dp, bottom = 14.dp))
+        Text("Zero Launcher X  /  Character studio", color = p.textMuted, fontSize = 10.sp, modifier = Modifier.padding(top = 3.dp, bottom = 14.dp))
         ChoiceRow("Customize", listOf("Skin", "Cape", "Player"), tool, label = { it }) { tool = it }
         Spacer(Modifier.height(12.dp))
         GlassCard(Modifier.fillMaxWidth(), padding = 16.dp, shape = RoundedCornerShape(20.dp)) {

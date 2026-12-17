@@ -8,7 +8,7 @@ import pro.cslauncher.core.friends.*
 import pro.cslauncher.core.util.CsLog
 
 /**
- * CS Friends for one process (launcher or `:game`): polls `cs_sync` while something needs it (a page is open, the
+ * Zero Friends for one process (launcher or `:game`): polls `cs_sync` while something needs it (a page is open, the
  * process keeps a slow background poll for notifications, or a world is being hosted), keeps the chat history and
  * the bell inbox, and runs the account / friend / invite / chat calls. Same intervals and inbox rules as
  * CS Launcher Plus: 3 s with a chat open, 8 s with a page open, 20 s in the background or after an error.

@@ -25,7 +25,7 @@ import java.io.IOException
 import java.util.Collections
 
 /**
- * Photos in CS Friends chats, stored exactly where CS Launcher Plus stores them (the public `cs-chat` bucket of the
+ * Photos in Zero Friends chats, stored exactly where CS Launcher Plus stores them (the public `cs-chat` bucket of the
  * friends backend, `<account id>/<ms>-<hex>.jpg`), so photos travel between both launchers. Outgoing pictures are
  * re-encoded as JPEG: longest side 1280 px, at most ~700 KB, camera rotation applied.
  */
@@ -59,7 +59,7 @@ object ChatMedia {
     }
 
     private fun uploadJpeg(jpeg: ByteArray): String {
-        if (FriendsApi.ANON_KEY.isBlank()) throw IOException("CS Friends photo upload is not configured in this build")
+        if (FriendsApi.ANON_KEY.isBlank()) throw IOException("Zero Friends photo upload is not configured in this build")
         val me = Services.friendsStore.profile().id.ifEmpty { "anon" }
         val name = "$me/${System.currentTimeMillis()}-${Integer.toHexString((Math.random() * 0x7fffffff).toInt())}.jpg"
         val headers = mapOf("apikey" to FriendsApi.ANON_KEY, "Authorization" to "Bearer ${FriendsApi.ANON_KEY}",
@@ -156,7 +156,7 @@ object ChatMedia {
     }
 
     /**
-     * Saves a received photo: Pictures/CS Launcher X through MediaStore on Android 10+; on older versions the app's own
+     * Saves a received photo: Pictures/Zero Launcher X through MediaStore on Android 10+; on older versions the app's own
      * Pictures folder (no storage permission is requested). Returns where it went.
      */
     suspend fun save(ctx: Context, url: String): String = withContext(Dispatchers.IO) {
@@ -167,13 +167,13 @@ object ChatMedia {
         if (Build.VERSION.SDK_INT >= 29) {
             val v = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CS Launcher X")
+                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Zero Launcher X")
             }
             val item = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v) ?: throw IOException("The gallery refused the picture")
             ctx.contentResolver.openOutputStream(item)?.use { it.write(bytes) } ?: throw IOException("The gallery refused the picture")
-            "Pictures/CS Launcher X"
+            "Pictures/Zero Launcher X"
         } else {
-            val dir = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: ctx.filesDir, "CS Launcher X").apply { mkdirs() }
+            val dir = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: ctx.filesDir, "Zero Launcher X").apply { mkdirs() }
             File(dir, name).writeBytes(bytes)
             dir.absolutePath
         }

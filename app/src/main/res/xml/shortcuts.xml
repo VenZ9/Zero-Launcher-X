@@ -18,7 +18,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="cslauncher://quick_play"
-            android:targetPackage="pro.cslauncher.x"
+            android:targetPackage="pro.zerolauncher.x"
             android:targetClass="pro.cslauncher.app.shortcut.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -31,7 +31,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="cslauncher://open_worlds"
-            android:targetPackage="pro.cslauncher.x"
+            android:targetPackage="pro.zerolauncher.x"
             android:targetClass="pro.cslauncher.app.shortcut.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -44,7 +44,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="cslauncher://toggle_record"
-            android:targetPackage="pro.cslauncher.x"
+            android:targetPackage="pro.zerolauncher.x"
             android:targetClass="pro.cslauncher.app.shortcut.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -57,7 +57,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="cslauncher://open_shortcuts"
-            android:targetPackage="pro.cslauncher.x"
+            android:targetPackage="pro.zerolauncher.x"
             android:targetClass="pro.cslauncher.app.shortcut.ShortcutActivity" />
     </shortcut>
 </shortcuts>

@@ -382,7 +382,7 @@ private fun styleOf(style: GlassStyle, shape: Shape): Pair<Modifier, Color> {
             else Brush.verticalGradient(listOf(p.accent.copy(alpha = .28f), p.accent.copy(alpha = .14f), p.accent2.copy(alpha = .12f))), shape)
             .border(1.dp, Brush.verticalGradient(listOf(p.accent.copy(alpha = .7f), p.accent.copy(alpha = .2f))), shape) to p.text
         GlassStyle.DANGER -> Modifier.background(if (p.reduceTransparency) p.danger.copy(alpha = 0.14f).compositeOver(p.glass) else p.danger.copy(alpha = 0.20f), shape).border(1.dp, p.danger.copy(alpha = 0.45f), shape) to p.danger
-        GlassStyle.SELECTED -> Modifier.background(if (p.reduceTransparency) Color(0xFF243548) else Color(0x44B7D7F2), shape).border(1.dp, p.accent.copy(alpha = 0.70f), shape) to p.text
+        GlassStyle.SELECTED -> Modifier.background(if (p.reduceTransparency) Color(0xFF243548) else Color(0x44A855F7), shape).border(1.dp, p.accent.copy(alpha = 0.70f), shape) to p.text
         GlassStyle.GLASS -> Modifier.glass(shape, fill = if (p.reduceTransparency) p.glass else Color(0x22FFFFFF)) to p.text
     }
 }

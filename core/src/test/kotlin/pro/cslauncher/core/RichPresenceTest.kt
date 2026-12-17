@@ -17,8 +17,8 @@ class RichPresenceTest {
     @Test fun csLauncherXBrandIsPresentInEveryRpcScene() {
         for (scene in Scene.entries) {
             val spec = PresenceComposer.compose(PresenceInput(scene, null))
-            assertEquals("CS Launcher X", spec.name)
-            assertTrue(spec.largeText.startsWith("CS Launcher X"), scene.name)
+            assertEquals("Zero Launcher X", spec.name)
+            assertTrue(spec.largeText.startsWith("Zero Launcher X"), scene.name)
         }
     }
 
@@ -64,7 +64,7 @@ class RichPresenceTest {
     @Test
     fun composesLikeTheDesign() {
         val home = PresenceComposer.compose(PresenceInput(Scene.HOME, fabric, startEpochSec = 10))
-        assertEquals("CS Launcher X", home.name)
+        assertEquals("Zero Launcher X", home.name)
         assertEquals("Home screen", home.details); assertEquals("Profile: Spunky Optimized", home.state)
         assertEquals(PresenceComposer.LOGO_URL, home.largeImage); assertNull(home.smallImage)
         assertEquals(PresenceComposer.DISPLAY_NAME, home.statusDisplayType)
@@ -73,7 +73,7 @@ class RichPresenceTest {
         val launching = PresenceComposer.compose(PresenceInput(Scene.LAUNCHING, fabric, mods = 42))
         assertEquals("Launching Spunky Optimized", launching.details)
         assertEquals("1.21.11 · Fabric · 42 mods", launching.state)
-        assertEquals("CS Launcher X · Spunky Optimized · Minecraft 1.21.11 · Fabric · 42 mods", launching.largeText)
+        assertEquals("Zero Launcher X · Spunky Optimized · Minecraft 1.21.11 · Fabric · 42 mods", launching.largeText)
         assertEquals(PresenceComposer.loaderIconUrl("fabric"), launching.largeImage)
         assertEquals(PresenceComposer.LOGO_URL, launching.smallImage)
         assertEquals(PresenceComposer.DISPLAY_DETAILS, launching.statusDisplayType)
@@ -87,7 +87,7 @@ class RichPresenceTest {
         val mp = PresenceComposer.compose(PresenceInput(Scene.MULTIPLAYER, fabric, place = Place(Scene.MULTIPLAYER, host = "mc.hypixel.net", port = 25565),
             serverName = "Hypixel", serverIconUrl = "https://x/s.png", profileIconUrl = "https://x/p.png"))
         assertEquals("Hypixel", mp.details); assertEquals("Multiplayer · Spunky Optimized", mp.state)
-        assertEquals("https://x/s.png", mp.largeImage); assertEquals("CS Launcher X · Hypixel · mc.hypixel.net", mp.largeText); assertEquals("https://x/p.png", mp.smallImage)
+        assertEquals("https://x/s.png", mp.largeImage); assertEquals("Zero Launcher X · Hypixel · mc.hypixel.net", mp.largeText); assertEquals("https://x/p.png", mp.smallImage)
 
         val priv = PresenceComposer.compose(PresenceInput(Scene.MULTIPLAYER, fabric, place = Place(Scene.MULTIPLAYER, host = "192.168.1.20", port = 25565)))
         assertEquals("Private server", priv.details)

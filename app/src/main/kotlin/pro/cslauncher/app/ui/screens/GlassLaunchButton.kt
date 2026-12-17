@@ -50,7 +50,7 @@ internal fun GlassLaunchButton(label: String, icon: String, enabled: Boolean, da
             Column(Modifier.weight(1f)) {
                 Text(label, color = p.text, fontWeight = FontWeight.Bold, fontSize = 14.sp, letterSpacing = 1.2.sp,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("CS LAUNCHER X", color = p.textMuted, fontSize = 7.sp, letterSpacing = 1.6.sp)
+                Text("ZERO LAUNCHER X", color = p.textMuted, fontSize = 7.sp, letterSpacing = 1.6.sp)
             }
             // Tiny chevron is part of the affordance, not an extra clickable target.
             Text("›", color = tint, fontSize = 26.sp, fontWeight = FontWeight.Normal, modifier = Modifier.padding(end = 7.dp))

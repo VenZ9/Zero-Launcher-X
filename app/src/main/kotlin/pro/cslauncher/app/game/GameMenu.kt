@@ -105,7 +105,7 @@ enum class GameMenuTab(val label: String, val icon: String) {
 private val menuTabs = listOf(GameMenuTab.QUICK, GameMenuTab.HOSTING, GameMenuTab.FRIENDS, GameMenuTab.CONTROLS, GameMenuTab.CONTENT, GameMenuTab.INFO)
 
 /**
- * In-game menu: one calm glass panel with the CS Launcher X mark, a single row of tabs and a clear Resume footer.
+ * In-game menu: one calm glass panel with the Zero Launcher X mark, a single row of tabs and a clear Resume footer.
  * The panel stays composed while hidden, so opening it only animates the GPU layer and never blocks the game.
  */
 @Composable
@@ -559,7 +559,7 @@ private fun ControlsTab(host: GameMenuHost) {
         }
         InGameGroup("Floating menu button", "settings") {
             SwitchRow(
-                "Show CS Launcher X button", "Drag it anywhere, tap to open this menu",
+                "Show Zero Launcher X button", "Drag it anywhere, tap to open this menu",
                 t.showMenuHandle,
             ) { v -> touch { it.copy(showMenuHandle = v) } }
             if (t.showMenuHandle) {

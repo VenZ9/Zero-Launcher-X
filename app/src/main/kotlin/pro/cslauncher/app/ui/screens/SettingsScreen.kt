@@ -339,7 +339,7 @@ fun SettingsScreen(vm: LauncherViewModel, onOpen: (Overlay) -> Unit) {
                                 InfoRow("Version", BuildConfig.VERSION_NAME)
                                 InfoRow("Device ABI", Services.abi)
                                 InfoRow("Android API", android.os.Build.VERSION.SDK_INT.toString())
-                                InfoRow("Edition", "CS Launcher X · No activation needed")
+                                InfoRow("Edition", "Zero Launcher X · No activation needed")
                                 CsEngineLicences()
                             }
                         }
@@ -463,7 +463,7 @@ private fun ExecuteJarSection() {
         GlassButton("Cancel", { confirm = false })
         GlassButton("I trust it · Run", { confirm = false; pro.cslauncher.app.jar.JarExecutor.run(arguments, javaChoice) }, style = GlassStyle.PRIMARY)
     }) {
-        Text("${state.name} runs with CS Launcher X permissions, not in a security sandbox. It can read or modify app data and use the internet. Only continue if you trust its source.",
+        Text("${state.name} runs with Zero Launcher X permissions, not in a security sandbox. It can read or modify app data and use the internet. Only continue if you trust its source.",
             color = p.warning, fontSize = 12.sp, lineHeight = 17.sp)
         Text("This runner is headless: desktop installer windows will not appear. Avoid passwords in arguments because task output may be logged.",
             color = p.textSecondary, fontSize = 11.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 8.dp))
@@ -493,7 +493,7 @@ private fun StorageSection(vm: LauncherViewModel) {
             vm.toast(if (r == null) "Cleanup complete" else "Freed ${formatBytes(r.bytesFreed)}"); refresh++
         } }, icon = "check", style = GlassStyle.PRIMARY, height = 34.dp, fontSize = 10.sp)
         GlassButton("Open in Files", {
-            if (!pro.cslauncher.app.files.CsDocumentsProvider.openInFiles(ctx)) vm.toast("Look for CS Launcher X in Files app")
+            if (!pro.cslauncher.app.files.CsDocumentsProvider.openInFiles(ctx)) vm.toast("Look for Zero Launcher X in Files app")
         }, icon = "chest", height = 34.dp, fontSize = 10.sp)
     }
 }

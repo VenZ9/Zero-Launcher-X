@@ -75,7 +75,7 @@ object LauncherNotice {
         }
         val n = NotificationCompat.Builder(ctx, CHANNEL_READY)
             .setSmallIcon(R.drawable.ic_stat_game)
-            .setContentTitle(if (p == null) "CS Launcher X" else "Play ${p.name}")
+            .setContentTitle(if (p == null) "Zero Launcher X" else "Play ${p.name}")
             .setContentText(text)
             .setOngoing(false)                    // removable by hand: a permanent notice must not be a cage
             .setSilent(true).setOnlyAlertOnce(true).setPriority(NotificationCompat.PRIORITY_LOW)
@@ -129,7 +129,7 @@ object LauncherNotice {
         val lines = bytes.lines().filter { it.isNotBlank() }
         val kept = lines.takeLast(60)
         buildString {
-            appendLine("CS Launcher X - launcher log (last ${kept.size} lines)")
+            appendLine("Zero Launcher X - launcher log (last ${kept.size} lines)")
             appendLine("device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE} (${Services.platform.osVersion}, ${Services.abi})")
             appendLine()
             kept.forEach { appendLine(redact(it)) }

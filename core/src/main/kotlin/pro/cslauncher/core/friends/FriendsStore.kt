@@ -12,7 +12,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * Everything CS Friends keeps on the device, as small JSON files in `<config>/friends/` so the launcher process and
+ * Everything Zero Friends keeps on the device, as small JSON files in `<config>/friends/` so the launcher process and
  * the `:game` process see the same state (each read goes to the file). Only the session token is secret — it lives in
  * the [SecretStore]; the password is never stored.
  */

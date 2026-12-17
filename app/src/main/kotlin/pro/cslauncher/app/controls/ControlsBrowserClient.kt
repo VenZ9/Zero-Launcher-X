@@ -20,7 +20,7 @@ import java.net.URLEncoder
 
 /**
  * CS Controls Browser (https://control.craftstudios.site), the official control-pack marketplace of Craft Studio &
- * CS Launcher X. Everything here is read-only catalog access plus the download counter; the site needs no changes.
+ * Zero Launcher X. Everything here is read-only catalog access plus the download counter; the site needs no changes.
  *
  * Attribution is part of the API terms: every control shows its creator and links to their profile.
  */
@@ -28,7 +28,7 @@ object ControlsBrowser {
     const val BASE = "https://control.craftstudios.site/api/launcher/v1"
     const val SITE = "https://control.craftstudios.site"
     const val CDN_FILES = "https://control.craftstudios.site/api/v1/cdn/files"
-    const val FOOTER = "Powered by CS Controls Browser · Craft Studio × CS Launcher X"
+    const val FOOTER = "Powered by CS Controls Browser · Craft Studio × Zero Launcher X"
 
     val CATEGORIES = listOf("PvP", "Clutch", "Bridging", "Bedwars", "Crystal", "Survival", "Speedrun", "Parkour", "Building", "Custom")
     val DEVICES = listOf("Phone", "Tablet", "Universal")

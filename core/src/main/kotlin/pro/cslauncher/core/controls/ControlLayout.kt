@@ -132,7 +132,7 @@ object ControlLayoutCodec {
     }
 
     private fun decodeOwn(root: JsonObject): ControlLayout {
-        val v = root.int("formatVersion") ?: throw LayoutValidationException(listOf("Missing formatVersion (not a CS Launcher X or Pojav/Mojo layout)"))
+        val v = root.int("formatVersion") ?: throw LayoutValidationException(listOf("Missing formatVersion (not a Zero Launcher X or Pojav/Mojo layout)"))
         if (v > FORMAT) throw LayoutValidationException(listOf("Layout format $v is newer than supported ($FORMAT)"))
         val layout = try { CsJson.decodeFromJsonElement(ControlLayout.serializer(), root) }
                      catch (e: Exception) { throw LayoutValidationException(listOf("Malformed layout: ${e.message?.take(200)}")) }

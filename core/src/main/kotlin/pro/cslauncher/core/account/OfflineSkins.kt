@@ -218,7 +218,7 @@ object SkinSigningKey {
     val skinPath: String? = null, val slim: Boolean = false, val capePath: String? = null,
     /** Unused since 1.2.0 (textures are signed with the shared [CsSkinKey]); kept so older files still parse. */
     val keyPath: String = "",
-    /** Resolve other players' CS skins through the CS Friends backend (guests in a hosted world, friends on servers). */
+    /** Resolve other players' CS skins through the Zero Friends backend (guests in a hosted world, friends on servers). */
     val remoteSkins: Boolean = true,
     /** SHA-256 of the skin / cape published with the CS account before this launch (public texture URLs), or null. */
     val publishedSkinHash: String? = null,

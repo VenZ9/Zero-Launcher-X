@@ -122,7 +122,7 @@ class LaunchCoordinator(
         val env = req.environment(rv)
         val lwjgl = if (platform.isAndroid) components?.lwjgl(platform.arch.androidAbi!!, LwjglCompat.gameVersion(rv.libraries.map { it.library.coordinate })) else null
         if (platform.isAndroid) {
-            if (!rv.meta.usesLwjgl3) { issues += LaunchIssue(LaunchState.PREPARING_RENDERER, "Minecraft ${rv.meta.id} uses LWJGL 2; CS Launcher X currently supports LWJGL 3 versions (1.13+)", FixAction.EDIT_PROFILE); block(LaunchState.PREPARING_RENDERER) }
+            if (!rv.meta.usesLwjgl3) { issues += LaunchIssue(LaunchState.PREPARING_RENDERER, "Minecraft ${rv.meta.id} uses LWJGL 2; Zero Launcher X currently supports LWJGL 3 versions (1.13+)", FixAction.EDIT_PROFILE); block(LaunchState.PREPARING_RENDERER) }
             if (lwjgl == null) { issues += LaunchIssue(LaunchState.PREPARING_RENDERER, "The LWJGL 3 Android component is not installed", FixAction.INSTALL_COMPONENT); block(LaunchState.PREPARING_RENDERER) }
             val bad = components!!.verify(lwjgl)
             if (bad.isNotEmpty()) { issues += LaunchIssue(LaunchState.PREPARING_RENDERER, "LWJGL component is damaged: ${bad.first()}", FixAction.INSTALL_COMPONENT); block(LaunchState.PREPARING_RENDERER) }

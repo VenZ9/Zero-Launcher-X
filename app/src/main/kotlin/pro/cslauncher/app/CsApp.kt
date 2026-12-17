@@ -37,7 +37,7 @@ class CsApp : Application() {
         nm.createNotificationChannel(NotificationChannel(CHANNEL_RECORD, getString(R.string.channel_record), NotificationManager.IMPORTANCE_LOW))
         // Launcher process only: unpack bundled LWJGL/renderer packs in the background so renderer status is accurate.
         // (The ":game" and ":jtask" processes only run Java; they must not unpack components at the same time.)
-        // CS Friends: notifications + the slow background sync, in the launcher and game processes. The CS Engine
+        // Zero Friends: notifications + the slow background sync, in the launcher and game processes. The CS Engine
         // process (":horizon") has none: the engine runs its own friends session and its notices are shown from there.
         if (!proc.endsWith(":jtask") && !proc.endsWith(":horizon"))
             runCatching { pro.cslauncher.app.friends.FriendsNotifier.install() }
@@ -114,7 +114,7 @@ object Services {
     val device by lazy { AndroidDevice(app) }
     val provisioner by lazy { AutoProvisioner(dirs, platform, runtimes, components, AssetBundleSource(app.assets, app.applicationInfo.sourceDir), http, downloads, nativeLibraryDir) }
     val coordinator by lazy { LaunchCoordinator(dirs, platform, installer, runtimes, renderers, components, provisioner) }
-    /** CS Friends (the backend CS Launcher Plus uses): short timeouts, the sync poll must never hang. */
+    /** Zero Friends (the backend CS Launcher Plus uses): short timeouts, the sync poll must never hang. */
     val friendsHttp by lazy { UrlConnectionTransport(connectTimeoutMs = 12_000, readTimeoutMs = 15_000) }
     val friendsApi by lazy { pro.cslauncher.core.friends.FriendsApi(friendsHttp) }
     val friendsStore by lazy { pro.cslauncher.core.friends.FriendsStore(dirs.config.resolve("friends"), secrets) }

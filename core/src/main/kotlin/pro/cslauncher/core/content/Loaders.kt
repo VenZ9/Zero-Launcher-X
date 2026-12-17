@@ -213,7 +213,7 @@ class LoaderInstaller(
             val key = Regex("(?m)^\\s*earlyWindowControl\\s*=.*$")
             val updated = when {
                 key.containsMatchIn(text) -> key.replace(text, "earlyWindowControl = false")
-                text.isBlank() -> "# Written by CS Launcher X: the early loading window cannot draw on Android.\nearlyWindowControl = false\n"
+                text.isBlank() -> "# Written by Zero Launcher X: the early loading window cannot draw on Android.\nearlyWindowControl = false\n"
                 else -> text.trimEnd() + "\nearlyWindowControl = false\n"
             }
             if (updated == text) return false

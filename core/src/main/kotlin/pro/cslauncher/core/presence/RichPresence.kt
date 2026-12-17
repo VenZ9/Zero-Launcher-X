@@ -171,7 +171,7 @@ data class PresenceInput(
 )
 
 object PresenceComposer {
-    const val APP_NAME = "CS Launcher X"
+    const val APP_NAME = "Zero Launcher X"
     const val ASSETS_BASE_URL = "https://raw.githubusercontent.com/JoooaoooDVD/cslauncher-assets/main/"
     const val LOGO_URL = ASSETS_BASE_URL + "cs_launcher_logo.png"
     const val DISCORD_INVITE_URL = "https://discord.gg/GRR4BUx5kw"

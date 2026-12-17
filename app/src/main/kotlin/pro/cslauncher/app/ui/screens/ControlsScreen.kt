@@ -65,7 +65,7 @@ fun setDefaultControlLayout(id: String, done: (() -> Unit)? = null) {
 
 /**
  * Controls page: every control layout in the `controlmap` folder, which one is the default, and editing, importing,
- * exporting and deleting them. Files copied into the folder (Files app → CS Launcher X → controlmap) are imported
+ * exporting and deleting them. Files copied into the folder (Files app → Zero Launcher X → controlmap) are imported
  * automatically whenever this page opens or the launcher comes back to the front.
  */
 @Composable
@@ -177,7 +177,7 @@ fun ControlsScreen(vm: LauncherViewModel, onBack: () -> Unit, onBrowse: () -> Un
                         IconChip("folder", Tint.AMBER, 32.dp)
                         Column(Modifier.weight(1f)) {
                             Text("Your layouts stay yours", color = p.text, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                            Text("Import or export JSON · Files → CS Launcher X → controlmap", color = p.textSecondary, fontSize = 10.sp, lineHeight = 13.sp)
+                            Text("Import or export JSON · Files → Zero Launcher X → controlmap", color = p.textSecondary, fontSize = 10.sp, lineHeight = 13.sp)
                         }
                     }
                 }

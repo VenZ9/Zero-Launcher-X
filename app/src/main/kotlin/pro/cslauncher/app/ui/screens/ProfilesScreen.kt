@@ -62,6 +62,18 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import pro.cslauncher.core.renderer.OptionType
 
 @Composable
+/**
+ * Zero Launcher X memory presets: 4 GB is the maximum-performance profile and 6 GB the balanced one.
+ * The old 8 GB preset was removed on purpose; the fine-tune slider still reaches the device limit.
+ */
+private val RamPresets = listOf(
+    1024 to "1 GB",
+    2048 to "2 GB",
+    3072 to "3 GB",
+    4096 to "Maximum Performance (4GB)",
+    6144 to "Balanced Performance (6GB)",
+)
+
 fun ProfilesScreen(vm: LauncherViewModel, onEdit: (String) -> Unit, onOpen: (Overlay) -> Unit) {
     val p = LocalPalette.current
     val ui by vm.ui.collectAsStateWithLifecycle()
@@ -768,8 +780,8 @@ internal fun CreateProfileDialog(vm: LauncherViewModel, onDismiss: () -> Unit, o
                                         SliderRow("RAM", m.toFloat().coerceIn(512f, vm.userMaxHeapMb().toFloat()), 512f..vm.userMaxHeapMb().toFloat(), format = { memoryLabel(it.toInt()) }) { memory = (it.toInt() / 64) * 64 }
                                         MemoryHint(m, vm.maxHeapMb(), vm.userMaxHeapMb())
                                         FlowRowCompat {
-                                            listOf(1024, 2048, 3072, 4096, 6144, 8192).filter { it <= vm.userMaxHeapMb() }.forEach { mb ->
-                                                GlassButton("$mb MB", { memory = mb }, style = if (memory == mb) GlassStyle.SELECTED else GlassStyle.GLASS, height = 28.dp, fontSize = 9.5.sp)
+                                            RamPresets.filter { it.first <= vm.userMaxHeapMb() }.forEach { (mb, label) ->
+                                                GlassButton(label, { memory = mb }, style = if (memory == mb) GlassStyle.SELECTED else GlassStyle.GLASS, height = 28.dp, fontSize = 9.sp)
                                             }
                                         }
                                     }
@@ -1142,9 +1154,9 @@ fun ProfileEditorScreen(vm: LauncherViewModel, id: String, onBack: () -> Unit) {
                                         AnimatedVisibility(e.memoryMb != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 FlowRowCompat {
-                                                    listOf(1024, 2048, 3072, 4096, 6144, 8192).filter { it <= maxHeap }.forEach { mb ->
-                                                        GlassButton("${mb / 1024} GB", { e = e.copy(memoryMb = mb) },
-                                                            style = if (e.memoryMb == mb) GlassStyle.SELECTED else GlassStyle.GLASS, height = 30.dp, fontSize = 10.sp)
+                                                    RamPresets.filter { it.first <= maxHeap }.forEach { (mb, label) ->
+                                                        GlassButton(label, { e = e.copy(memoryMb = mb) },
+                                                            style = if (e.memoryMb == mb) GlassStyle.SELECTED else GlassStyle.GLASS, height = 30.dp, fontSize = 9.5.sp)
                                                     }
                                                 }
                                                 e.memoryMb?.let { m ->

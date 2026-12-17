@@ -312,7 +312,7 @@
                 android:value="Keeps the running CS Engine game alive in the background and offers Close (save and quit) and Terminate" />
         </service>
 
-        <!-- The game folder as "CS Launcher X" in the Files app and file pickers (files/CsDocumentsProvider). -->
+        <!-- The game folder as "Zero Launcher X" in the Files app and file pickers (files/CsDocumentsProvider). -->
         <provider
             android:name=".files.CsDocumentsProvider"
             android:authorities="${applicationId}.documents"

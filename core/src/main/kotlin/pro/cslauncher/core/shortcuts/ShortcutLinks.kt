@@ -18,7 +18,7 @@ data class ShortcutRequest(
     val slug: String? = null,
     /** File to import, as a `file://` or `content://` grant the sender may hand over. */
     val file: String? = null,
-    /** CS Friends join code / address. */
+    /** Zero Friends join code / address. */
     val code: String? = null,
     /** For a toggle: run it only if it would change something (a script's "set off" must not turn it on). */
     val on: Boolean? = null,

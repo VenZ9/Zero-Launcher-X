@@ -4,7 +4,7 @@ package com.craftstudio.cslauncher.e4mc;
  * JNI binding of {@code libcs_e4mc.so}, the e4mc tunnel of the CS Engine (MIT) — the same library CS Launcher Plus
  * ships, so a world hosted from either launcher goes through the same relay protocol. The library exports its
  * functions as {@code Java_com_craftstudio_cslauncher_e4mc_E4mcNative_*}, which is why this one class keeps that
- * package name; everything else in CS Launcher X is its own code.
+ * package name; everything else in Zero Launcher X is its own code.
  *
  * <p>Publishes a local TCP port under a public {@code *.e4mc.link} address through the e4mc relay network (QUIC),
  * so a Java "Open to LAN" world is reachable by friends on any network, and applies the host's door policy

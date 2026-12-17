@@ -17,6 +17,6 @@ Built-in Minecraft Vulkan already probes actual GPU capabilities and falls back 
 
 ## Execute JAR
 
-MojoLauncher `AWTActivity` uses a Java AWT display and input bridge, reads the manifest entry point and determines minimum Java. CS Launcher X currently has only a headless Java task service. Settings > Storage & Runtimes > Execute a JAR therefore runs **command-line/headless JARs only** and is not equivalent to Mojo's graphical installer feature. GUI/Swing JARs require an AWT display/input backend that is not present.
+MojoLauncher `AWTActivity` uses a Java AWT display and input bridge, reads the manifest entry point and determines minimum Java. Zero Launcher X currently has only a headless Java task service. Settings > Storage & Runtimes > Execute a JAR therefore runs **command-line/headless JARs only** and is not equivalent to Mojo's graphical installer feature. GUI/Swing JARs require an AWT display/input backend that is not present.
 
 The picker copies and inspects a bounded file, reads the manifest and main-class bytecode version, selects an Android Java runtime automatically or via user choice, asks for confirmation, runs in the existing separate `:jtask` process, and displays output/exit code. A process is not a sandbox: the JAR has the app's UID and network and data access. External manifest Class-Path entries are not supported. Some installers need different JVMs, UI, dependencies, special flags, or game-directory setup and may fail. Never run untrusted JARs. No physical Android execution is claimed by source/CI tests.

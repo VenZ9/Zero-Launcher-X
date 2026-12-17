@@ -53,7 +53,7 @@ fun LogsScreen(vm: LauncherViewModel, onBack: () -> Unit) {
         ScreenHeader("Logs & diagnostics", onBack) {
             HeaderAction("Share report", "upload", {
                 val report = buildString {
-                    appendLine("CS Launcher X diagnostic report"); appendLine("Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${Services.abi}")
+                    appendLine("Zero Launcher X diagnostic report"); appendLine("Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${Services.abi}")
                     appendLine("GLES ${Services.device.glesVersion}, Vulkan ${Services.device.vulkanApi} (feature flag)")
                     runCatching { pro.cslauncher.app.platform.VulkanProbe.system() }.getOrNull()?.let { r ->
                         appendLine("Vulkan system driver: ${r.summary()}")

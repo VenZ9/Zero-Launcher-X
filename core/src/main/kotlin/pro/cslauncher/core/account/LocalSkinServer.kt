@@ -30,10 +30,10 @@ import java.util.concurrent.TimeUnit
  *  - `GET /textures/<sha256>`                                   the PNGs
  *  - `/minecraftservices/...`                                   player attributes, empty block list, public keys
  * Everything else answers 404. Without a [remote] source the server never contacts the internet; with one it asks
- * the CS Friends backend for other players' published skins (by name for guests, by offline UUID for profiles).
+ * the Zero Friends backend for other players' published skins (by name for guests, by offline UUID for profiles).
  *
  * Texture properties are signed with the key every CS launcher shares ([CsSkinKey]), so a profile signed here
- * verifies in a friend's game (CS Launcher X or CS Launcher Plus). When the player's skin is published, its URL is
+ * verifies in a friend's game (Zero Launcher X or CS Launcher Plus). When the player's skin is published, its URL is
  * the public CS skin URL rather than 127.0.0.1, which would point at the friend's own phone.
  */
 class LocalSkinServer(
@@ -186,7 +186,7 @@ class LocalSkinServer(
 
     private fun metadata() = buildJsonObject {
         putJsonObject("meta") {
-            put("serverName", "CS Launcher X offline skins")
+            put("serverName", "Zero Launcher X offline skins")
             put("implementationName", "cs-launcher-local-skins"); put("implementationVersion", "1")
             put("feature.non_email_login", true)
         }

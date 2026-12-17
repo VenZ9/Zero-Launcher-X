@@ -399,7 +399,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
                 val (w, h) = pro.cslauncher.core.controls.CursorCoordMapper.renderSize(dispW, dispH, scale, p.resolutionWidth, p.resolutionHeight)
                 val shim = File(getApplication<Application>().applicationInfo.nativeLibraryDir, "libcsglfw.so").toPath()
                 // Offline accounts: authlib-injector + a loopback session server started by the game process — the
-                // player's skin/cape, friends' CS skins, and guests getting into a world this player hosts (CS Friends).
+                // player's skin/cape, friends' CS skins, and guests getting into a world this player hosts (Zero Friends).
                 val skinAgent = if (account.type == AccountType.OFFLINE) {
                     runCatching { ElyAuthenticator(s.http).ensureAgent(s.dirs.cache.resolve("auth")) }
                         .onFailure { toast("Skins and world hosting need a one-time download (authlib-injector). Playing without them: ${it.message}") }.getOrNull()
@@ -414,7 +414,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
                 } else if (skinAgent != null) {
                     p.copy(jvmArgs = p.jvmArgs + LocalSkinLaunch.jvmArgs(skinAgent.toAbsolutePath()).joinToString("") { " \"$it\"" })
                 } else p
-                // CS Friends: Join World (cross-version translator + connect arguments) and the hosted world's icon.
+                // Zero Friends: Join World (cross-version translator + connect arguments) and the hosted world's icon.
                 val gameDir = p.gameDir(s.dirs).toFile()
                 val server = pendingServer?.takeIf { it.profileId == p.id && it.accountId == account.id }?.address
                 pendingServer = null
@@ -1033,7 +1033,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Saves a texture PNG to Downloads/CS Launcher X (Android 10+) or the app's download folder, returning where. */
+    /** Saves a texture PNG to Downloads/Zero Launcher X (Android 10+) or the app's download folder, returning where. */
     suspend fun saveTexture(item: pro.cslauncher.core.content.SkinLibraryItem, png: ByteArray): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val app = getApplication<Application>()
@@ -1042,11 +1042,11 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
                 val values = android.content.ContentValues().apply {
                     put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name)
                     put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/png")
-                    put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/CS Launcher X")
+                    put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/Zero Launcher X")
                 }
                 val uri = app.contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("Could not create the file")
                 app.contentResolver.openOutputStream(uri)?.use { it.write(png) } ?: error("Could not write the file")
-                "Saved to Downloads/CS Launcher X/$name"
+                "Saved to Downloads/Zero Launcher X/$name"
             } else {
                 val dir = File(app.getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS) ?: app.filesDir, "skins").apply { mkdirs() }
                 File(dir, name).writeBytes(png)
@@ -1068,7 +1068,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         FsUtil.writeAtomic(sessionDir.toPath().resolve(LocalSkinLaunch.FILE), CsJson.encodeToString(LocalSkinLaunch.serializer(), cfg))
     }
 
-    // ------------------------------------------------------------------ CS Friends: Join World
+    // ------------------------------------------------------------------ Zero Friends: Join World
     /**
      * "Join World" from an invite, a hosting friend or a notification: remembers the address for the launch that
      * follows (cross-version translators are prepared then) and presses Play on the selected instance.

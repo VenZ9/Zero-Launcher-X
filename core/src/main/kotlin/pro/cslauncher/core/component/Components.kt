@@ -69,7 +69,7 @@ class ComponentManager(private val dirs: LauncherDirs) {
         try {
             SafeZip.extract(pack, staging, maxTotalBytes = 1L shl 30)
             val mf = staging.resolve(MANIFEST)
-            require(Files.isRegularFile(mf)) { "Not a CS Launcher X component pack ($MANIFEST missing)" }
+            require(Files.isRegularFile(mf)) { "Not a Zero Launcher X component pack ($MANIFEST missing)" }
             val m = CsJson.decodeFromString(ComponentManifest.serializer(), pro.cslauncher.core.util.FsUtil.readText(mf))
             require(m.formatVersion == FORMAT) { "Unsupported component format ${m.formatVersion}" }
             require(m.abi == expectedAbi) { "Component is built for ${m.abi}, this device needs $expectedAbi" }

@@ -99,7 +99,7 @@ class TouchOverlayView(ctx: Context, val engine: TouchEngine, private val cursor
     /** A slightly larger invisible target so the logo is easy to grab in the middle of a game. */
     private val handleTouchPad = 10f * density
     private val menuLogo by lazy {
-        runCatching { BitmapFactory.decodeResource(context.resources, pro.cslauncher.app.R.drawable.cs_logo) }.getOrNull()
+        runCatching { BitmapFactory.decodeResource(context.resources, pro.cslauncher.app.R.drawable.zero_logo) }.getOrNull()
     }
     private val logoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true; isDither = true }
     private val logoSrc = android.graphics.Rect()
@@ -371,7 +371,7 @@ class TouchOverlayView(ctx: Context, val engine: TouchEngine, private val cursor
     }
 
     /**
-     * Floating CS Launcher X button: the launcher's own logo in a soft dark circle with a thin glass rim.
+     * Floating Zero Launcher X button: the launcher's own logo in a soft dark circle with a thin glass rim.
      * A normal tap opens the menu; the same touch can drag it anywhere on screen without holding first.
      * The dropped position is remembered across game launches.
      */
@@ -390,7 +390,7 @@ class TouchOverlayView(ctx: Context, val engine: TouchEngine, private val cursor
 
         // Warm accent halo only while the player is actually holding/moving it.
         if (pressed) {
-            fill.color = 0xFFB7D7F2.toInt()
+            fill.color = 0xFFA855F7.toInt()
             fill.alpha = if (dragging) 60 else 34
             c.drawCircle(cx, cy, shown + 6f * density, fill)
         }
@@ -417,7 +417,7 @@ class TouchOverlayView(ctx: Context, val engine: TouchEngine, private val cursor
         }
 
         // Thin rim: white glass at rest, warm accent while interacting.
-        stroke.color = if (pressed) 0xFFB7D7F2.toInt() else 0x66FFFFFF.toInt()
+        stroke.color = if (pressed) 0xFFA855F7.toInt() else 0x66FFFFFF.toInt()
         stroke.strokeWidth = if (pressed) 2f * density else 1.3f * density
         c.drawCircle(cx, cy, shown, stroke)
     }

@@ -12,7 +12,7 @@ import kotlin.io.path.nameWithoutExtension
  * default is always available and can be customised: a saved "default-touch" file overrides it, and [resetDefault]
  * restores the original.
  *
- * Any other JSON put into the folder (a CS Launcher X export or a Pojav/Mojo/Zalith layout, any file name) is imported
+ * Any other JSON put into the folder (a Zero Launcher X export or a Pojav/Mojo/Zalith layout, any file name) is imported
  * automatically the next time layouts are listed: it is converted and saved as `<id>.json`, and the original file moves
  * to `.originals/` (never deleted). A file that is not a layout moves to `not-imported/` with a note explaining why.
  */

@@ -6,7 +6,7 @@ The owner has now authorized push and GitHub Actions build. Git metadata was res
 
 ## Partnership presentation
 
-The launcher owner states that CS Launcher X has partnered with Official Pojav Tierlist. The top/first Partners entry presents `CS Launcher X × OPTL`, links to the partner's native rankings experience, and explains the mobile Minecraft PvP community focus. It does not invent exclusivity, free ranks, testing priority, membership counts or gameplay advantages, and does not rename the community as our own. `Official` is part of their name, not a claim of Mojang/Microsoft endorsement.
+The launcher owner states that Zero Launcher X has partnered with Official Pojav Tierlist. The top/first Partners entry presents `Zero Launcher X × OPTL`, links to the partner's native rankings experience, and explains the mobile Minecraft PvP community focus. It does not invent exclusivity, free ranks, testing priority, membership counts or gameplay advantages, and does not rename the community as our own. `Official` is part of their name, not a claim of Mojang/Microsoft endorsement.
 
 Artwork: `tools/artwork/optl-user-supplied.jpg` is the unchanged user attachment. `drawable-nodpi/optl_partner_logo.png` is a crop of its square central artwork (x156..320, y145..310), not AI-generated or a new logo. Permission to use the supplied artwork is based on the owner's request; trademark ownership remains with the partner.
 

@@ -58,7 +58,7 @@ private enum class FriendsTab(val label: String, val icon: String) {
 }
 
 /**
- * Completely redesigned CS Friends Hub:
+ * Completely redesigned Zero Friends Hub:
  * - High-tech frosted glass category navigation (Friends, Requests & Invites, World Sharing, Host Settings, CS Account).
  * - Live presence highlighting (Hosting worlds with glowing JOIN triggers, online activities, offline roster).
  * - Instant "Add by Code" capsule with quick clipboard sharing.
@@ -943,7 +943,7 @@ private fun AccountView(
     when (dialog) {
         "password" -> PasswordDialog(toast) { dialog = null }
         "signout" -> ConfirmDialog(
-            "Sign out of CS Friends?",
+            "Sign out of Zero Friends?",
             "Friends will see you as offline. Your friends, chats, and code stay preserved.",
             "Sign out",
             destructive = true,
@@ -965,8 +965,8 @@ private fun AccountHeroPrompt(toast: (String) -> Unit) {
                 }
                 Spacer(Modifier.width(10.dp))
                 Column {
-                    Text("CS Friends Account", color = p.text, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text("Free cloud account for CS Launcher X & CS Launcher Plus", color = p.textMuted, fontSize = 9.sp)
+                    Text("Zero Friends Account", color = p.text, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("Free cloud account for Zero Launcher X & CS Launcher Plus", color = p.textMuted, fontSize = 9.sp)
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -1077,11 +1077,11 @@ private fun AccountDialog(register: Boolean, toast: (String) -> Unit, onDismiss:
             }
         }
     }
-    GlassDialog(onDismiss, if (register) "Create CS Account" else "Sign In to CS Friends", widthFraction = 0.55f, icon = if (register) "user_add" else "login", tint = Tint.GRASS, buttons = {
+    GlassDialog(onDismiss, if (register) "Create CS Account" else "Sign In to Zero Friends", widthFraction = 0.55f, icon = if (register) "user_add" else "login", tint = Tint.GRASS, buttons = {
         GlassButton("Cancel", onDismiss)
         GlassButton(if (busy) "Please wait…" else if (register) "Create" else "Sign In", { submit() }, style = GlassStyle.PRIMARY, enabled = !busy)
     }) {
-        Text("Your account works seamlessly across CS Launcher X and CS Launcher Plus.", color = p.textMuted, fontSize = 10.sp)
+        Text("Your account works seamlessly across Zero Launcher X and CS Launcher Plus.", color = p.textMuted, fontSize = 10.sp)
         Spacer(Modifier.height(8.dp))
         GlassTextField(user, { user = it.take(16) }, Modifier.fillMaxWidth(), placeholder = "Username (3-16 chars)", label = "Username", leadingIcon = "head")
         Spacer(Modifier.height(8.dp))

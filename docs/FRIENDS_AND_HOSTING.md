@@ -1,4 +1,4 @@
-# CS Friends & World hosting (1.2.0)
+# Zero Friends & World hosting (1.2.0)
 
 CS Launcher Pro uses the **same** friends service as CS Launcher Plus (CSL2): the same backend, RPCs, chat photo
 bucket, skin service, skin-signing key and e4mc tunnel. Accounts, friend codes, chats, invites and hosted worlds
@@ -49,6 +49,6 @@ Cheats come from **Allow Commands** when the world is opened to LAN. Then `/op <
 * Worlds hosted on the CS Engine (CS Launcher Plus "horizon") can only be joined from CS Launcher Plus.
 * "Decline" on an invite is local (the backend has no decline call), exactly as in CS Launcher Plus.
 
-### CS Launcher X hosting edition limits
+### Zero Launcher X hosting edition limits
 
 The active player cap is 12 including the host; both the game agent and relay guest policy use the same effective cap. Previously saved higher limits, custom MOTDs and icon preferences are retained rather than erased, but this edition uses the game's MOTD and the default icon. Player-owned `server-icon.png` files are never overwritten. The MOTD and icon controls show a disabled “Upgrade to Pro” label; this build does not implement a purchase or upgrade flow.
