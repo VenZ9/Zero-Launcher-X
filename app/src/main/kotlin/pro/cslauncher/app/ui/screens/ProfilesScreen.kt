@@ -61,7 +61,6 @@ import pro.cslauncher.core.renderer.RendererState
 import androidx.compose.ui.platform.LocalInspectionMode
 import pro.cslauncher.core.renderer.OptionType
 
-@Composable
 /**
  * Zero Launcher X memory presets: 4 GB is the maximum-performance profile and 6 GB the balanced one.
  * The old 8 GB preset was removed on purpose; the fine-tune slider still reaches the device limit.
@@ -74,6 +73,7 @@ private val RamPresets = listOf(
     6144 to "Balanced Performance (6GB)",
 )
 
+@Composable
 fun ProfilesScreen(vm: LauncherViewModel, onEdit: (String) -> Unit, onOpen: (Overlay) -> Unit) {
     val p = LocalPalette.current
     val ui by vm.ui.collectAsStateWithLifecycle()
