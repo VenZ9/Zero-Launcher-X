@@ -34,3 +34,6 @@ app/src/main/jniLibs/*/libstarling_javac.so
 *.jks
 *.keystore
 *-credentials.*
+
+# APKs pulled from Actions artifacts
+release-artifacts/*.apk
